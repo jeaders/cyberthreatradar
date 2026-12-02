@@ -5,8 +5,8 @@
                 "id": "CVE-2026-125160",
                 "sourceIdentifier": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
                 "published": "2026-11-17T11:17:25.030",
-                "lastModified": "2026-11-30T21:17:17.607",
-                "vulnStatus": "Undergoing Analysis",
+                "lastModified": "2026-12-01T20:18:03.370",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -109,6 +109,28 @@
                             }
                         }
                     ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "nvd@nist.gov",
+                            "type": "Primary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                                "baseScore": 5.3,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "LOW",
+                                "integrityImpact": "NONE",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 1.4
+                        }
+                    ],
                     "ssvcV203": [
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
@@ -148,35 +170,98 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "10.0.0",
+                                        "versionEndExcluding": "10.4.63",
+                                        "matchCriteriaId": "4E8FEF4C-5709-40FC-875F-A23ED8878991"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "11.0.0",
+                                        "versionEndExcluding": "11.5.57",
+                                        "matchCriteriaId": "5EA16054-F619-4F62-8C8D-082354D106ED"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "12.0.0",
+                                        "versionEndExcluding": "12.4.52",
+                                        "matchCriteriaId": "7878811A-99BA-401A-B3D1-66789D8CF5D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "13.0.0",
+                                        "versionEndExcluding": "13.4.40",
+                                        "matchCriteriaId": "5948BC69-0451-469F-8C7A-74CE902D030A"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "14.0.0",
+                                        "versionEndExcluding": "14.3.12",
+                                        "matchCriteriaId": "FAE1923D-A5F3-45E0-B12B-53649F2C5C1E"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e",
-                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a"
+                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                        "tags": [
+                            "Patch"
+                        ]
                     },
                     {
                         "url": "https://github.com/TYPO3/typo3/commit/a85657b507e3f4c6fb62a94c1a41ad13441af655",
-                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a"
+                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                        "tags": [
+                            "Patch"
+                        ]
                     },
                     {
                         "url": "https://github.com/TYPO3/typo3/commit/aecfd9afaffdb9c924df7b62ef39aacd26a34c3c",
-                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a"
+                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                        "tags": [
+                            "Patch"
+                        ]
                     },
                     {
                         "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
-                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a"
+                        "source": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory",
+                            "US Government Resource"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.005240000",
-                    "percentile": "0.378270000"
+                    "epss": "0.011190000",
+                    "percentile": "0.670560000"
                 },
                 "location": {
-                    "lat": -8.252469301223755,
-                    "lng": -38.25246500968933,
+                    "lat": -22.516185522079468,
+                    "lng": 7.483818769454956,
                     "country": "Unknown"
                 }
             }
@@ -186,8 +271,8 @@
                 "id": "CVE-2026-61500",
                 "sourceIdentifier": "disclosure@vulncheck.com",
                 "published": "2026-07-13T18:16:29.903",
-                "lastModified": "2026-11-30T21:17:31.697",
-                "vulnStatus": "Undergoing Analysis",
+                "lastModified": "2026-12-01T20:19:12.590",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -327,31 +412,63 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:rejetto:http_file_server:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "3.0.0",
+                                        "versionEndExcluding": "3.2.1",
+                                        "matchCriteriaId": "0614AD61-1B12-4040-8DDB-CBE63F927126"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
-                        "source": "disclosure@vulncheck.com"
+                        "source": "disclosure@vulncheck.com",
+                        "tags": [
+                            "Release Notes"
+                        ]
                     },
                     {
                         "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
-                        "source": "disclosure@vulncheck.com"
+                        "source": "disclosure@vulncheck.com",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory",
+                            "US Government Resource"
+                        ]
                     },
                     {
                         "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.022740000",
-                    "percentile": "0.838200000"
+                    "epss": "0.059810000",
+                    "percentile": "0.934600000"
                 },
                 "location": {
-                    "lat": -8.252459287643433,
-                    "lng": -38.25245761871338,
+                    "lat": -22.516172885894775,
+                    "lng": 7.483828067779541,
                     "country": "Unknown"
                 }
             }
@@ -582,9 +699,13 @@
                         ]
                     }
                 ],
+                "epss": {
+                    "epss": "0.212400000",
+                    "percentile": "0.976480000"
+                },
                 "location": {
-                    "lat": -8.25244951248169,
-                    "lng": -38.25244927406311,
+                    "lat": -22.516166925430298,
+                    "lng": 7.483833312988281,
                     "country": "Unknown"
                 }
             }
@@ -813,9 +934,13 @@
                         ]
                     }
                 ],
+                "epss": {
+                    "epss": "0.711950000",
+                    "percentile": "0.994170000"
+                },
                 "location": {
-                    "lat": -8.252443552017212,
-                    "lng": -38.25244331359863,
+                    "lat": -22.516162633895874,
+                    "lng": 7.483837604522705,
                     "country": "Unknown"
                 }
             }
@@ -825,7 +950,7 @@
                 "id": "CVE-2026-136716",
                 "sourceIdentifier": "mlhess@drupal.org",
                 "published": "2026-11-26T01:17:10.517",
-                "lastModified": "2026-11-30T13:13:17.500",
+                "lastModified": "2026-12-01T20:18:47.410",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -894,7 +1019,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-27T00:00:00+00:00",
+                                "timestamp": "2026-11-27T18:42:07.885537Z",
                                 "id": "CVE-2026-136716",
                                 "options": [
                                     {
@@ -979,12 +1104,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.054830000",
-                    "percentile": "0.935560000"
+                    "epss": "0.055590000",
+                    "percentile": "0.930240000"
                 },
                 "location": {
-                    "lat": -8.252438306808472,
-                    "lng": -38.25243806838989,
+                    "lat": -22.51615881919861,
+                    "lng": 7.483841419219971,
                     "country": "Unknown"
                 }
             }
@@ -994,7 +1119,7 @@
                 "id": "CVE-2026-103406",
                 "sourceIdentifier": "sirt@juniper.net",
                 "published": "2026-10-28T17:17:25.830",
-                "lastModified": "2026-11-26T05:18:07.963",
+                "lastModified": "2026-12-01T20:17:43.990",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1062,14 +1187,14 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T15:15:11.579452Z",
                                 "id": "CVE-2026-103406",
                                 "options": [
                                     {
                                         "exploitation": "active"
                                     },
                                     {
-                                        "automatable": "yes"
+                                        "automatable": "no"
                                     },
                                     {
                                         "technicalImpact": "total"
@@ -1146,12 +1271,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.015350000",
-                    "percentile": "0.751990000"
+                    "epss": "0.017520000",
+                    "percentile": "0.785500000"
                 },
                 "location": {
-                    "lat": -8.252433776855469,
-                    "lng": -38.25243330001831,
+                    "lat": -22.516154289245605,
+                    "lng": 7.483845949172974,
                     "country": "Unknown"
                 }
             }
@@ -1161,7 +1286,7 @@
                 "id": "CVE-2026-133469",
                 "sourceIdentifier": "security-advisories@github.com",
                 "published": "2026-11-23T17:17:31.780",
-                "lastModified": "2026-11-27T13:33:43.420",
+                "lastModified": "2026-12-01T20:18:24.463",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1232,7 +1357,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:14:54.440740Z",
                                 "id": "CVE-2026-133469",
                                 "options": [
                                     {
@@ -1370,11 +1495,11 @@
                 ],
                 "epss": {
                     "epss": "0.333240000",
-                    "percentile": "0.987600000"
+                    "percentile": "0.984030000"
                 },
                 "location": {
-                    "lat": -8.252428770065308,
-                    "lng": -38.25242877006531,
+                    "lat": -22.51615023612976,
+                    "lng": 7.483850002288818,
                     "country": "Unknown"
                 }
             }
@@ -1384,7 +1509,7 @@
                 "id": "CVE-2025-41450",
                 "sourceIdentifier": "d7ff35af-cf88-454c-bab9-af60602f10f8",
                 "published": "2025-05-08T10:15:18.380",
-                "lastModified": "2026-11-27T13:34:01.607",
+                "lastModified": "2026-12-01T20:17:43.283",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1464,7 +1589,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:14:59.737127Z",
                                 "id": "CVE-2025-41450",
                                 "options": [
                                     {
@@ -1556,11 +1681,11 @@
                 ],
                 "epss": {
                     "epss": "0.050920000",
-                    "percentile": "0.931440000"
+                    "percentile": "0.925380000"
                 },
                 "location": {
-                    "lat": -8.252424001693726,
-                    "lng": -38.25242376327515,
+                    "lat": -22.51614260673523,
+                    "lng": 7.483857870101929,
                     "country": "Unknown"
                 }
             }
@@ -1570,7 +1695,7 @@
                 "id": "CVE-2023-25914",
                 "sourceIdentifier": "csirt@divd.nl",
                 "published": "2023-08-21T21:15:08.970",
-                "lastModified": "2026-11-27T13:34:09.137",
+                "lastModified": "2026-12-01T20:17:41.930",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1648,7 +1773,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:08.560472Z",
                                 "id": "CVE-2023-25914",
                                 "options": [
                                     {
@@ -1763,11 +1888,11 @@
                 ],
                 "epss": {
                     "epss": "0.021840000",
-                    "percentile": "0.831080000"
+                    "percentile": "0.829060000"
                 },
                 "location": {
-                    "lat": -8.252418756484985,
-                    "lng": -38.252418756484985,
+                    "lat": -22.51613712310791,
+                    "lng": 7.48386287689209,
                     "country": "Unknown"
                 }
             }
@@ -1777,7 +1902,7 @@
                 "id": "CVE-2023-25915",
                 "sourceIdentifier": "csirt@divd.nl",
                 "published": "2023-08-21T21:15:09.170",
-                "lastModified": "2026-11-27T13:34:06.430",
+                "lastModified": "2026-12-01T20:17:43.117",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1855,7 +1980,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:14.073311Z",
                                 "id": "CVE-2023-25915",
                                 "options": [
                                     {
@@ -1970,11 +2095,11 @@
                 ],
                 "epss": {
                     "epss": "0.029400000",
-                    "percentile": "0.878820000"
+                    "percentile": "0.874860000"
                 },
                 "location": {
-                    "lat": -8.252414464950562,
-                    "lng": -38.25241446495056,
+                    "lat": -22.516133785247803,
+                    "lng": 7.483866453170776,
                     "country": "Unknown"
                 }
             }
@@ -1984,7 +2109,7 @@
                 "id": "CVE-2026-133324",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:53.017",
-                "lastModified": "2026-11-27T13:33:46.453",
+                "lastModified": "2026-12-01T20:18:24.030",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2040,7 +2165,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:19.745302Z",
                                 "id": "CVE-2026-133324",
                                 "options": [
                                     {
@@ -2120,11 +2245,11 @@
                 ],
                 "epss": {
                     "epss": "0.009730000",
-                    "percentile": "0.608160000"
+                    "percentile": "0.630530000"
                 },
                 "location": {
-                    "lat": -8.252410173416138,
-                    "lng": -38.25240993499756,
+                    "lat": -22.516129732131958,
+                    "lng": 7.483870267868042,
                     "country": "Unknown"
                 }
             }
@@ -2134,7 +2259,7 @@
                 "id": "CVE-2026-133275",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T16:21:31.033",
-                "lastModified": "2026-11-27T13:33:57.440",
+                "lastModified": "2026-12-01T20:18:23.447",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2190,7 +2315,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:25.018934Z",
                                 "id": "CVE-2026-133275",
                                 "options": [
                                     {
@@ -2270,11 +2395,11 @@
                 ],
                 "epss": {
                     "epss": "0.009030000",
-                    "percentile": "0.578190000"
+                    "percentile": "0.608130000"
                 },
                 "location": {
-                    "lat": -8.252405405044556,
-                    "lng": -38.252405405044556,
+                    "lat": -22.51612663269043,
+                    "lng": 7.483873605728149,
                     "country": "Unknown"
                 }
             }
@@ -2284,7 +2409,7 @@
                 "id": "CVE-2026-133311",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:52.740",
-                "lastModified": "2026-11-27T13:33:52.040",
+                "lastModified": "2026-12-01T20:18:23.740",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2340,7 +2465,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:30.724834Z",
                                 "id": "CVE-2026-133311",
                                 "options": [
                                     {
@@ -2420,11 +2545,11 @@
                 ],
                 "epss": {
                     "epss": "0.011280000",
-                    "percentile": "0.660980000"
+                    "percentile": "0.672670000"
                 },
                 "location": {
-                    "lat": -8.252401351928711,
-                    "lng": -38.25240135192871,
+                    "lat": -22.516122579574585,
+                    "lng": 7.483877420425415,
                     "country": "Unknown"
                 }
             }
@@ -2434,7 +2559,7 @@
                 "id": "CVE-2026-133303",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:51.670",
-                "lastModified": "2026-11-27T13:33:54.470",
+                "lastModified": "2026-12-01T20:18:23.600",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2510,7 +2635,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:36.214340Z",
                                 "id": "CVE-2026-133303",
                                 "options": [
                                     {
@@ -2590,11 +2715,11 @@
                 ],
                 "epss": {
                     "epss": "0.015510000",
-                    "percentile": "0.754620000"
+                    "percentile": "0.758320000"
                 },
                 "location": {
-                    "lat": -8.252397775650024,
-                    "lng": -38.252397537231445,
+                    "lat": -22.5161190032959,
+                    "lng": 7.483880996704102,
                     "country": "Unknown"
                 }
             }
@@ -2604,7 +2729,7 @@
                 "id": "CVE-2026-133323",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:52.880",
-                "lastModified": "2026-11-27T13:33:49.180",
+                "lastModified": "2026-12-01T20:18:23.883",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2680,7 +2805,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T00:00:00+00:00",
+                                "timestamp": "2026-11-25T20:15:41.730544Z",
                                 "id": "CVE-2026-133323",
                                 "options": [
                                     {
@@ -2760,11 +2885,11 @@
                 ],
                 "epss": {
                     "epss": "0.124220000",
-                    "percentile": "0.969100000"
+                    "percentile": "0.963040000"
                 },
                 "location": {
-                    "lat": -8.25239372253418,
-                    "lng": -38.25239372253418,
+                    "lat": -22.51611566543579,
+                    "lng": 7.483884572982788,
                     "country": "Unknown"
                 }
             }
@@ -3025,11 +3150,11 @@
                 ],
                 "epss": {
                     "epss": "0.010550000",
-                    "percentile": "0.638670000"
+                    "percentile": "0.653560000"
                 },
                 "location": {
-                    "lat": -8.252389430999756,
-                    "lng": -38.25238919258118,
+                    "lat": -22.516111612319946,
+                    "lng": 7.483888387680054,
                     "country": "Unknown"
                 }
             }
@@ -3228,11 +3353,11 @@
                 ],
                 "epss": {
                     "epss": "0.042380000",
-                    "percentile": "0.918100000"
+                    "percentile": "0.912520000"
                 },
                 "location": {
-                    "lat": -8.252384424209595,
-                    "lng": -38.252384424209595,
+                    "lat": -22.516107082366943,
+                    "lng": 7.483892917633057,
                     "country": "Unknown"
                 }
             }
@@ -3417,11 +3542,11 @@
                 ],
                 "epss": {
                     "epss": "0.139790000",
-                    "percentile": "0.972160000"
+                    "percentile": "0.966340000"
                 },
                 "location": {
-                    "lat": -8.25238037109375,
-                    "lng": -38.25238013267517,
+                    "lat": -22.516103506088257,
+                    "lng": 7.483896493911743,
                     "country": "Unknown"
                 }
             }
@@ -3588,11 +3713,11 @@
                 ],
                 "epss": {
                     "epss": "0.627500000",
-                    "percentile": "0.994040000"
+                    "percentile": "0.992120000"
                 },
                 "location": {
-                    "lat": -8.252375841140747,
-                    "lng": -38.25237560272217,
+                    "lat": -22.51609969139099,
+                    "lng": 7.483900308609009,
                     "country": "Unknown"
                 }
             }
@@ -3773,11 +3898,11 @@
                 ],
                 "epss": {
                     "epss": "0.018600000",
-                    "percentile": "0.798050000"
+                    "percentile": "0.798470000"
                 },
                 "location": {
-                    "lat": -8.252372026443481,
-                    "lng": -38.25237202644348,
+                    "lat": -22.516096353530884,
+                    "lng": 7.483903646469116,
                     "country": "Unknown"
                 }
             }
@@ -32532,7 +32657,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-01T00:38:30.925985",
+    "last_updated": "2026-12-02T09:45:24.807436",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
