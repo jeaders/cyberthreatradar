@@ -2,6 +2,706 @@
     "nvd_cves": [
         {
             "cve": {
+                "id": "CVE-2026-139934",
+                "sourceIdentifier": "secure@microsoft.com",
+                "published": "2026-12-04T00:19:11.340",
+                "lastModified": "2026-12-04T20:02:13.543",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Azure API Management (APIM)",
+                                "versions": [
+                                    {
+                                        "version": "-",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "secure@microsoft.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-03T00:00:00+00:00",
+                                "id": "CVE-2026-139934",
+                                "options": [
+                                    {
+                                        "exploitation": "none"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-04",
+                "cisaActionDue": "2026-12-07",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-863"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:azure_api_management:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "9D393838-2241-4E50-B1CA-496B99A39171"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+                        "source": "secure@microsoft.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.014990000",
+                    "percentile": "0.751510000"
+                },
+                "location": {
+                    "lat": 47.674,
+                    "lng": -122.1215,
+                    "country": "USA"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-80325",
+                "sourceIdentifier": "responsible-disclosure@pingidentity.com",
+                "published": "2026-12-02T21:18:17.430",
+                "lastModified": "2026-12-04T19:53:07.330",
+                "vulnStatus": "Undergoing Analysis",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Ping Identity",
+                                "product": "PingIDM",
+                                "defaultStatus": "unaffected",
+                                "modules": [
+                                    "Policy"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "8.1.0",
+                                        "lessThanOrEqual": "8.1.1",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "8.0.0",
+                                        "lessThanOrEqual": "8.0.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.5.0",
+                                        "lessThanOrEqual": "7.5.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.4.0",
+                                        "lessThanOrEqual": "7.4.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.3.0",
+                                        "lessThanOrEqual": "7.3.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "responsible-disclosure@pingidentity.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.3,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "LOW",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "HIGH",
+                                "subIntegrityImpact": "HIGH",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-02T21:50:10.424545Z",
+                                "id": "CVE-2026-80325",
+                                "options": [
+                                    {
+                                        "exploitation": "none"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-04",
+                "cisaActionDue": "2026-12-07",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-732"
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://product-downloads.pingidentity.com/browse/idm/featured",
+                        "source": "responsible-disclosure@pingidentity.com"
+                    },
+                    {
+                        "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+                        "source": "responsible-disclosure@pingidentity.com"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.006970000",
+                    "percentile": "0.544340000"
+                },
+                "location": {
+                    "lat": 17.15792155265808,
+                    "lng": 47.15792632102966,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-80326",
+                "sourceIdentifier": "responsible-disclosure@pingidentity.com",
+                "published": "2026-12-02T21:18:17.590",
+                "lastModified": "2026-12-04T19:53:17.070",
+                "vulnStatus": "Undergoing Analysis",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Ping Identity",
+                                "product": "PingIDM",
+                                "defaultStatus": "unaffected",
+                                "modules": [
+                                    "Managed Objects"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "8.1.0",
+                                        "lessThanOrEqual": "8.1.1",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "8.0.0",
+                                        "lessThanOrEqual": "8.0.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.5.0",
+                                        "lessThanOrEqual": "7.5.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.4.0",
+                                        "lessThanOrEqual": "7.4.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.3.0",
+                                        "lessThanOrEqual": "7.3.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.2.0",
+                                        "lessThanOrEqual": "7.2.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.1.0",
+                                        "lessThanOrEqual": "7.1.6",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.0.0",
+                                        "lessThanOrEqual": "7.0.4",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "responsible-disclosure@pingidentity.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.3,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "LOW",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "HIGH",
+                                "subIntegrityImpact": "HIGH",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-02T21:50:37.809531Z",
+                                "id": "CVE-2026-80326",
+                                "options": [
+                                    {
+                                        "exploitation": "none"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-04",
+                "cisaActionDue": "2026-12-07",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-281"
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://product-downloads.pingidentity.com/browse/idm/featured",
+                        "source": "responsible-disclosure@pingidentity.com"
+                    },
+                    {
+                        "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+                        "source": "responsible-disclosure@pingidentity.com"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.006050000",
+                    "percentile": "0.504100000"
+                },
+                "location": {
+                    "lat": 17.157930850982666,
+                    "lng": 47.15793204307556,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-87887",
+                "sourceIdentifier": "security@acronis.com",
+                "published": "2026-12-03T15:17:16.633",
+                "lastModified": "2026-12-04T05:19:15.020",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "security@acronis.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Acronis",
+                                "product": "Acronis Backup plugin for cPanel & WHM",
+                                "defaultStatus": "unaffected",
+                                "platforms": [
+                                    "Linux"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "unspecified",
+                                        "lessThan": "1.9.3.1031",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Acronis",
+                                "product": "Acronis Backup plugin for cPanel & WHM",
+                                "defaultStatus": "unaffected",
+                                "platforms": [
+                                    "Linux"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "1.9.4",
+                                        "lessThanOrEqual": "1.9.4.1022",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Acronis",
+                                "product": "Acronis Backup extension for Plesk",
+                                "defaultStatus": "unaffected",
+                                "platforms": [
+                                    "Linux"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "unspecified",
+                                        "lessThan": "1.8.12.659",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV30": [
+                        {
+                            "source": "security@acronis.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.0",
+                                "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                                "baseScore": 7.5,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "NONE",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 3.6
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-03T00:00:00+00:00",
+                                "id": "CVE-2026-87887",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "partial"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-03",
+                "cisaActionDue": "2026-12-17",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "security@acronis.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-863"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:*:*:*:*:*:plesk:*:*",
+                                        "versionEndExcluding": "1.8.12",
+                                        "matchCriteriaId": "BA9DA94D-6834-4437-8A1B-BC07163CB651"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:*:*:*:*:*:cpanel:*:*",
+                                        "versionEndExcluding": "1.9.3",
+                                        "matchCriteriaId": "1F03983F-EC1E-4831-BF34-69331B521543"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:1.9.3:-:*:*:*:cpanel:*:*",
+                                        "matchCriteriaId": "61BB35F9-D0AB-484A-8C9F-BA79DD51916B"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:1.9.3:hotfix1:*:*:*:cpanel:*:*",
+                                        "matchCriteriaId": "C9442FB3-3ECF-49D7-9940-41F296D7D0BC"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:1.9.3:hotfix2:*:*:*:cpanel:*:*",
+                                        "matchCriteriaId": "E892B84E-B369-4E1A-B9B6-57FBD1F96AFC"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:1.9.3:hotfix3:*:*:*:cpanel:*:*",
+                                        "matchCriteriaId": "8CC60F92-6615-450D-BF5D-64C4ED176D03"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:acronis:acronis_backup:1.9.4:-:*:*:*:cpanel:*:*",
+                                        "matchCriteriaId": "B9702F8C-FEFD-464A-8535-3721B2A066FF"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "703AF700-7A70-47E2-BC3A-7FD03B3CA9C1"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+                        "source": "security@acronis.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-87887",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory",
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.018410000",
+                    "percentile": "0.797330000"
+                },
+                "location": {
+                    "lat": 17.157938957214355,
+                    "lng": 47.157939195632935,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
                 "id": "CVE-2026-125160",
                 "sourceIdentifier": "f4fb688c-4412-4426-b4b8-421ecf27b14a",
                 "published": "2026-11-17T11:17:25.030",
@@ -257,11 +957,11 @@
                 ],
                 "epss": {
                     "epss": "0.008570000",
-                    "percentile": "0.595510000"
+                    "percentile": "0.596790000"
                 },
                 "location": {
-                    "lat": -16.056132316589355,
-                    "lng": -106.05612826347351,
+                    "lat": 17.157944202423096,
+                    "lng": 47.157944679260254,
                     "country": "Unknown"
                 }
             }
@@ -463,12 +1163,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.064520000",
-                    "percentile": "0.938830000"
+                    "epss": "0.553200000",
+                    "percentile": "0.990520000"
                 },
                 "location": {
-                    "lat": -16.056119441986084,
-                    "lng": -106.05611872673035,
+                    "lat": 17.157949209213257,
+                    "lng": 47.157949447631836,
                     "country": "Unknown"
                 }
             }
@@ -701,11 +1401,11 @@
                 ],
                 "epss": {
                     "epss": "0.227430000",
-                    "percentile": "0.977770000"
+                    "percentile": "0.977850000"
                 },
                 "location": {
-                    "lat": -16.056113719940186,
-                    "lng": -106.0561134815216,
+                    "lat": 17.15795397758484,
+                    "lng": 47.15795397758484,
                     "country": "Unknown"
                 }
             }
@@ -936,11 +1636,11 @@
                 ],
                 "epss": {
                     "epss": "0.711950000",
-                    "percentile": "0.994170000"
+                    "percentile": "0.994190000"
                 },
                 "location": {
-                    "lat": -16.05610966682434,
-                    "lng": -106.05610942840576,
+                    "lat": 17.157958507537842,
+                    "lng": 47.15795874595642,
                     "country": "Unknown"
                 }
             }
@@ -1105,11 +1805,11 @@
                 ],
                 "epss": {
                     "epss": "0.055590000",
-                    "percentile": "0.930360000"
+                    "percentile": "0.930670000"
                 },
                 "location": {
-                    "lat": -16.056105613708496,
-                    "lng": -106.0561056137085,
+                    "lat": 17.157962799072266,
+                    "lng": 47.157963037490845,
                     "country": "Unknown"
                 }
             }
@@ -1272,11 +1972,11 @@
                 ],
                 "epss": {
                     "epss": "0.018220000",
-                    "percentile": "0.794260000"
+                    "percentile": "0.795120000"
                 },
                 "location": {
-                    "lat": -16.05610179901123,
-                    "lng": -106.05610179901123,
+                    "lat": 17.157967805862427,
+                    "lng": 47.157968044281006,
                     "country": "Unknown"
                 }
             }
@@ -1286,7 +1986,7 @@
                 "id": "CVE-2026-133469",
                 "sourceIdentifier": "security-advisories@github.com",
                 "published": "2026-11-23T17:17:31.780",
-                "lastModified": "2026-12-01T20:18:24.463",
+                "lastModified": "2026-12-03T20:17:36.720",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1357,7 +2057,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:14:54.440740Z",
+                                "timestamp": "2026-11-26T04:55:47.795004Z",
                                 "id": "CVE-2026-133469",
                                 "options": [
                                     {
@@ -1495,11 +2195,11 @@
                 ],
                 "epss": {
                     "epss": "0.333240000",
-                    "percentile": "0.984050000"
+                    "percentile": "0.984120000"
                 },
                 "location": {
-                    "lat": -16.056097984313965,
-                    "lng": -106.05609798431396,
+                    "lat": 17.15797233581543,
+                    "lng": 47.15797257423401,
                     "country": "Unknown"
                 }
             }
@@ -1509,7 +2209,7 @@
                 "id": "CVE-2025-41450",
                 "sourceIdentifier": "d7ff35af-cf88-454c-bab9-af60602f10f8",
                 "published": "2025-05-08T10:15:18.380",
-                "lastModified": "2026-12-01T20:17:43.283",
+                "lastModified": "2026-12-03T20:17:31.983",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1589,7 +2289,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:14:59.737127Z",
+                                "timestamp": "2026-11-26T04:55:48.909793Z",
                                 "id": "CVE-2025-41450",
                                 "options": [
                                     {
@@ -1681,11 +2381,11 @@
                 ],
                 "epss": {
                     "epss": "0.050920000",
-                    "percentile": "0.925510000"
+                    "percentile": "0.925840000"
                 },
                 "location": {
-                    "lat": -16.0560941696167,
-                    "lng": -106.05609393119812,
+                    "lat": 17.15797710418701,
+                    "lng": 47.15797710418701,
                     "country": "Unknown"
                 }
             }
@@ -1695,7 +2395,7 @@
                 "id": "CVE-2023-25914",
                 "sourceIdentifier": "csirt@divd.nl",
                 "published": "2023-08-21T21:15:08.970",
-                "lastModified": "2026-12-01T20:17:41.930",
+                "lastModified": "2026-12-03T21:17:45.977",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1773,7 +2473,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:08.560472Z",
+                                "timestamp": "2026-11-26T04:55:53.319991Z",
                                 "id": "CVE-2023-25914",
                                 "options": [
                                     {
@@ -1888,11 +2588,11 @@
                 ],
                 "epss": {
                     "epss": "0.021840000",
-                    "percentile": "0.829280000"
+                    "percentile": "0.829990000"
                 },
                 "location": {
-                    "lat": -16.056090354919434,
-                    "lng": -106.05609011650085,
+                    "lat": 17.157980918884277,
+                    "lng": 47.157981157302856,
                     "country": "Unknown"
                 }
             }
@@ -1902,7 +2602,7 @@
                 "id": "CVE-2023-25915",
                 "sourceIdentifier": "csirt@divd.nl",
                 "published": "2023-08-21T21:15:09.170",
-                "lastModified": "2026-12-01T20:17:43.117",
+                "lastModified": "2026-12-03T21:17:47.557",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -1980,7 +2680,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:14.073311Z",
+                                "timestamp": "2026-11-26T04:55:54.413868Z",
                                 "id": "CVE-2023-25915",
                                 "options": [
                                     {
@@ -2095,11 +2795,11 @@
                 ],
                 "epss": {
                     "epss": "0.029400000",
-                    "percentile": "0.875040000"
+                    "percentile": "0.875580000"
                 },
                 "location": {
-                    "lat": -16.056087255477905,
-                    "lng": -106.05608701705933,
+                    "lat": 17.157984733581543,
+                    "lng": 47.15798497200012,
                     "country": "Unknown"
                 }
             }
@@ -2109,7 +2809,7 @@
                 "id": "CVE-2026-133324",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:53.017",
-                "lastModified": "2026-12-01T20:18:24.030",
+                "lastModified": "2026-12-03T21:17:58.867",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2165,7 +2865,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:19.745302Z",
+                                "timestamp": "2026-11-26T04:55:51.124663Z",
                                 "id": "CVE-2026-133324",
                                 "options": [
                                     {
@@ -2245,11 +2945,11 @@
                 ],
                 "epss": {
                     "epss": "0.009730000",
-                    "percentile": "0.630980000"
+                    "percentile": "0.632240000"
                 },
                 "location": {
-                    "lat": -16.056083917617798,
-                    "lng": -106.05608367919922,
+                    "lat": 17.157989025115967,
+                    "lng": 47.15798902511597,
                     "country": "Unknown"
                 }
             }
@@ -2259,7 +2959,7 @@
                 "id": "CVE-2026-133275",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T16:21:31.033",
-                "lastModified": "2026-12-01T20:18:23.447",
+                "lastModified": "2026-12-03T21:17:57.343",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2315,7 +3015,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:25.018934Z",
+                                "timestamp": "2026-11-26T04:55:52.208917Z",
                                 "id": "CVE-2026-133275",
                                 "options": [
                                     {
@@ -2395,11 +3095,11 @@
                 ],
                 "epss": {
                     "epss": "0.009030000",
-                    "percentile": "0.608550000"
+                    "percentile": "0.609840000"
                 },
                 "location": {
-                    "lat": -16.05608057975769,
-                    "lng": -106.05608034133911,
+                    "lat": 17.15799307823181,
+                    "lng": 47.15799331665039,
                     "country": "Unknown"
                 }
             }
@@ -2409,7 +3109,7 @@
                 "id": "CVE-2026-133311",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:52.740",
-                "lastModified": "2026-12-01T20:18:23.740",
+                "lastModified": "2026-12-03T21:17:58.030",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2465,7 +3165,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:30.724834Z",
+                                "timestamp": "2026-11-26T04:55:55.605127Z",
                                 "id": "CVE-2026-133311",
                                 "options": [
                                     {
@@ -2545,11 +3245,11 @@
                 ],
                 "epss": {
                     "epss": "0.011280000",
-                    "percentile": "0.673060000"
+                    "percentile": "0.674330000"
                 },
                 "location": {
-                    "lat": -16.056076765060425,
-                    "lng": -106.05607676506042,
+                    "lat": 17.157997131347656,
+                    "lng": 47.157997131347656,
                     "country": "Unknown"
                 }
             }
@@ -2559,7 +3259,7 @@
                 "id": "CVE-2026-133303",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:51.670",
-                "lastModified": "2026-12-01T20:18:23.600",
+                "lastModified": "2026-12-03T21:17:57.667",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2635,7 +3335,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:36.214340Z",
+                                "timestamp": "2026-11-26T04:55:56.699805Z",
                                 "id": "CVE-2026-133303",
                                 "options": [
                                     {
@@ -2715,11 +3415,11 @@
                 ],
                 "epss": {
                     "epss": "0.015510000",
-                    "percentile": "0.758660000"
+                    "percentile": "0.759620000"
                 },
                 "location": {
-                    "lat": -16.056073427200317,
-                    "lng": -106.05607318878174,
+                    "lat": 17.15800142288208,
+                    "lng": 47.15800166130066,
                     "country": "Unknown"
                 }
             }
@@ -2729,7 +3429,7 @@
                 "id": "CVE-2026-133323",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-11-19T17:18:52.880",
-                "lastModified": "2026-12-01T20:18:23.883",
+                "lastModified": "2026-12-03T21:17:58.523",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -2805,7 +3505,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-11-25T20:15:41.730544Z",
+                                "timestamp": "2026-11-26T04:55:49.998311Z",
                                 "id": "CVE-2026-133323",
                                 "options": [
                                     {
@@ -2885,11 +3585,11 @@
                 ],
                 "epss": {
                     "epss": "0.124220000",
-                    "percentile": "0.963100000"
+                    "percentile": "0.963250000"
                 },
                 "location": {
-                    "lat": -16.05607032775879,
-                    "lng": -106.05607008934021,
+                    "lat": 17.158004760742188,
+                    "lng": 47.15800499916077,
                     "country": "Unknown"
                 }
             }
@@ -3149,766 +3849,82 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.010550000",
-                    "percentile": "0.653990000"
+                    "epss": "0.011210000",
+                    "percentile": "0.672910000"
                 },
                 "location": {
-                    "lat": -16.056066036224365,
-                    "lng": -106.05606603622437,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-131914",
-                "sourceIdentifier": "mandiant-cve@google.com",
-                "published": "2026-11-19T02:17:20.360",
-                "lastModified": "2026-11-25T05:18:30.107",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Deserialization of untrusted data in double-submit cookie vs. form field validation in Idunno.AntiCsrf versions through 0.9.1 Beta on ASP.NET allows remote unauthenticated attackers to execute code via object injection"
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "mandiant-cve@google.com",
-                        "affectedData": [
-                            {
-                                "vendor": "Idunno",
-                                "product": "AntiCsrf",
-                                "defaultStatus": "affected",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "0.9.1.0",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "0.9.1 Beta",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV40": [
-                        {
-                            "source": "mandiant-cve@google.com",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "4.0",
-                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-                                "baseScore": 9.3,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "attackRequirements": "NONE",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "vulnConfidentialityImpact": "HIGH",
-                                "vulnIntegrityImpact": "HIGH",
-                                "vulnAvailabilityImpact": "HIGH",
-                                "subConfidentialityImpact": "NONE",
-                                "subIntegrityImpact": "NONE",
-                                "subAvailabilityImpact": "NONE",
-                                "exploitMaturity": "ATTACKED",
-                                "confidentialityRequirement": "NOT_DEFINED",
-                                "integrityRequirement": "NOT_DEFINED",
-                                "availabilityRequirement": "NOT_DEFINED",
-                                "modifiedAttackVector": "NOT_DEFINED",
-                                "modifiedAttackComplexity": "NOT_DEFINED",
-                                "modifiedAttackRequirements": "NOT_DEFINED",
-                                "modifiedPrivilegesRequired": "NOT_DEFINED",
-                                "modifiedUserInteraction": "NOT_DEFINED",
-                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
-                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
-                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
-                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
-                                "Safety": "NOT_DEFINED",
-                                "Automatable": "NOT_DEFINED",
-                                "Recovery": "NOT_DEFINED",
-                                "valueDensity": "NOT_DEFINED",
-                                "vulnerabilityResponseEffort": "NOT_DEFINED",
-                                "providerUrgency": "NOT_DEFINED"
-                            }
-                        }
-                    ],
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-24T00:00:00+00:00",
-                                "id": "CVE-2026-131914",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-24",
-                "cisaActionDue": "2026-11-27",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "mandiant-cve@google.com",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-502"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:blowdart:anticsrf:0.9.0:beta:*:*:*:asp.net:*:*",
-                                        "matchCriteriaId": "810F6550-9AD9-482A-A27B-E0F039BE59A3"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:blowdart:anticsrf:0.9.1:beta:*:*:*:asp.net:*:*",
-                                        "matchCriteriaId": "27A5D01F-0E04-4AF4-90A8-AA7341969797"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://codeplexarchive.org/project/AntiCSRF",
-                        "source": "mandiant-cve@google.com",
-                        "tags": [
-                            "Permissions Required"
-                        ]
-                    },
-                    {
-                        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
-                        "source": "mandiant-cve@google.com",
-                        "tags": [
-                            "Mitigation",
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131914",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.042380000",
-                    "percentile": "0.912660000"
-                },
-                "location": {
-                    "lat": -16.05606198310852,
-                    "lng": -106.05606174468994,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-132165",
-                "sourceIdentifier": "mlhess@drupal.org",
-                "published": "2026-11-26T01:17:10.290",
-                "lastModified": "2026-11-27T15:25:22.903",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "mlhess@drupal.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Drupal",
-                                "product": "Drupal core",
-                                "collectionURL": "https://www.drupal.org/project/drupal",
-                                "repo": "https://git.drupalcode.org/project/drupal",
-                                "versions": [
-                                    {
-                                        "version": "0.0.0",
-                                        "lessThan": "10.6.22",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "11.0.0",
-                                        "lessThan": "11.3.22",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "11.4.0",
-                                        "lessThan": "11.4.13",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        },
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 8.1,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "HIGH",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 2.2,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-27T14:00:05.782822Z",
-                                "id": "CVE-2026-132165",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-24",
-                "cisaActionDue": "2026-11-27",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Drupal Core Remote Code Execution Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "mlhess@drupal.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-306"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "10.6.22",
-                                        "matchCriteriaId": "18E3CBE2-DA01-4230-9405-9493EDD81FF0"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "11.0.0",
-                                        "versionEndExcluding": "11.3.22",
-                                        "matchCriteriaId": "26218731-28BA-4253-9CEC-B2C385BEBF88"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "11.4.0",
-                                        "versionEndExcluding": "11.4.13",
-                                        "matchCriteriaId": "9FE961B1-23A7-4731-BBDE-094AA782A1A2"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.drupal.org/sa-core-2026-017",
-                        "source": "mlhess@drupal.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132165",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.139790000",
-                    "percentile": "0.966390000"
-                },
-                "location": {
-                    "lat": -16.056058406829834,
-                    "lng": -106.05605816841125,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133968",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-20T19:18:51.670",
-                "lastModified": "2026-11-24T15:17:20.847",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "monailabel (aka MONAI Label) before 0.8.6 allows directory traversal, with resultant remote code execution, via the image parameter to the PUT /datastore/image endpoint, as exploited in the wild starting in September 2026."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Project-MONIA",
-                                "product": "MONAI Label",
-                                "defaultStatus": "unaffected",
-                                "packageURL": "pkg:pypi/monailabel",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThan": "0.8.6",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-24T04:55:23.445323Z",
-                                "id": "CVE-2026-133968",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-23",
-                "cisaActionDue": "2026-11-26",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Project MONAI MONAI Label Path Traversal Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-24"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:monai:monai_label:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "0.8.6",
-                                        "matchCriteriaId": "A5A8BB89-6FC4-4706-BD2A-A70E32FBE96F"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://github.com/Project-MONAI/MONAILabel/pull/1915",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Issue Tracking",
-                            "Patch"
-                        ]
-                    },
-                    {
-                        "url": "https://github.com/Project-MONAI/MONAILabel/releases/tag/0.8.6",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Release Notes"
-                        ]
-                    },
-                    {
-                        "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133968",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.627500000",
-                    "percentile": "0.992120000"
-                },
-                "location": {
-                    "lat": -16.056055307388306,
-                    "lng": -106.0560553073883,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-134624",
-                "sourceIdentifier": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b",
-                "published": "2026-11-22T19:16:32.163",
-                "lastModified": "2026-11-24T15:17:22.057",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "N-able MailAssure (SpamExperts) before 20261121.1943 does not restrict the destination of the LDAP synchronisation connection check performed when a relay is configured. An authenticated API user can cause the server to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b",
-                        "affectedData": [
-                            {
-                                "vendor": "N-able",
-                                "product": "MailAssure",
-                                "defaultStatus": "unaffected",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThan": "20261121.1943",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV40": [
-                        {
-                            "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "4.0",
-                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-                                "baseScore": 9.3,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "attackRequirements": "NONE",
-                                "privilegesRequired": "HIGH",
-                                "userInteraction": "NONE",
-                                "vulnConfidentialityImpact": "HIGH",
-                                "vulnIntegrityImpact": "HIGH",
-                                "vulnAvailabilityImpact": "NONE",
-                                "subConfidentialityImpact": "HIGH",
-                                "subIntegrityImpact": "HIGH",
-                                "subAvailabilityImpact": "NONE",
-                                "exploitMaturity": "NOT_DEFINED",
-                                "confidentialityRequirement": "NOT_DEFINED",
-                                "integrityRequirement": "NOT_DEFINED",
-                                "availabilityRequirement": "NOT_DEFINED",
-                                "modifiedAttackVector": "NOT_DEFINED",
-                                "modifiedAttackComplexity": "NOT_DEFINED",
-                                "modifiedAttackRequirements": "NOT_DEFINED",
-                                "modifiedPrivilegesRequired": "NOT_DEFINED",
-                                "modifiedUserInteraction": "NOT_DEFINED",
-                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
-                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
-                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
-                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
-                                "Safety": "NOT_DEFINED",
-                                "Automatable": "NOT_DEFINED",
-                                "Recovery": "NOT_DEFINED",
-                                "valueDensity": "NOT_DEFINED",
-                                "vulnerabilityResponseEffort": "NOT_DEFINED",
-                                "providerUrgency": "NOT_DEFINED"
-                            }
-                        }
-                    ],
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
-                                "baseScore": 8.7,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "HIGH",
-                                "userInteraction": "NONE",
-                                "scope": "CHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 2.3,
-                            "impactScore": 5.8
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-24T04:55:22.187673Z",
-                                "id": "CVE-2026-134624",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-23",
-                "cisaActionDue": "2026-11-26",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-918"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:n-able:mail_assure:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "20261121.1943",
-                                        "matchCriteriaId": "CF4AD6ED-2C11-484D-AF62-6ED2C95F026D"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA",
-                        "source": "a5532a13-c4dd-4202-bef1-e0b8f2f8d12b",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-134624",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.018600000",
-                    "percentile": "0.798730000"
-                },
-                "location": {
-                    "lat": -16.056052207946777,
-                    "lng": -106.0560519695282,
+                    "lat": 17.158008575439453,
+                    "lng": 47.15800857543945,
                     "country": "Unknown"
                 }
             }
         }
     ],
     "cisa_kev": [
+        {
+            "cveID": "CVE-2026-139934",
+            "vendorProject": "Microsoft",
+            "product": "Azure API Management (APIM)",
+            "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+            "dateAdded": "2026-12-04",
+            "shortDescription": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-07",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "Additional vendor guidance must be followed to ensure full remediation, including rotating affected credentials and secrets and investigating unexpected activity on systems and services they grant access to. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 ; https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478 ; https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security#viewing-impacted-resources-for-security-advisories-on-the-service-health-portal ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+            "cwes": [
+                "CWE-863"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-80325",
+            "vendorProject": "Ping Identity",
+            "product": "PingIDM",
+            "vulnerabilityName": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+            "dateAdded": "2026-12-04",
+            "shortDescription": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-07",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+            "cwes": [
+                "CWE-732"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-80326",
+            "vendorProject": "Ping Identity",
+            "product": "PingIDM",
+            "vulnerabilityName": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+            "dateAdded": "2026-12-04",
+            "shortDescription": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-07",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+            "cwes": [
+                "CWE-281"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-87887",
+            "vendorProject": "Acronis",
+            "product": "Acronis Backup",
+            "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+            "dateAdded": "2026-12-03",
+            "shortDescription": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-17",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "No",
+            "notes": "https://security-advisory.acronis.com/advisories/SEC-12645 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+            "cwes": [
+                "CWE-863"
+            ]
+        },
         {
             "cveID": "CVE-2026-125160",
             "vendorProject": "TYPO3",
@@ -32657,7 +32673,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-03T14:07:35.877291",
+    "last_updated": "2026-12-04T20:03:59.659624",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
