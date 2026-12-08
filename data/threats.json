@@ -2,6 +2,354 @@
     "nvd_cves": [
         {
             "cve": {
+                "id": "CVE-2026-145693",
+                "sourceIdentifier": "secure@microsoft.com",
+                "published": "2026-12-07T19:17:39.013",
+                "lastModified": "2026-12-07T20:43:33.173",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft Exchange Server Subscription Edition RTM",
+                                "platforms": [
+                                    "x64-based Systems"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "-",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "secure@microsoft.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+                                "baseScore": 9.3,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "REQUIRED",
+                                "scope": "CHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 2.8,
+                            "impactScore": 5.8
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-07T19:28:49.668044Z",
+                                "id": "CVE-2026-145693",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-07",
+                "cisaActionDue": "2026-12-10",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-79"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_1:*:*:*:*:*:*",
+                                        "matchCriteriaId": "56728785-188C-470A-9692-E6C7235109CA"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_10:*:*:*:*:*:*",
+                                        "matchCriteriaId": "63E362CB-CF75-4B7E-A4B1-D6D84AFCBB68"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_11:*:*:*:*:*:*",
+                                        "matchCriteriaId": "9BE04790-85A2-4078-88CE-1787BC5172E7"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_12:*:*:*:*:*:*",
+                                        "matchCriteriaId": "CCF101BE-27FD-4E2D-A694-C606BD3D1ED7"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_13:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4DF5BDB5-205D-4B64-A49A-0152AFCF4A13"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_14:*:*:*:*:*:*",
+                                        "matchCriteriaId": "55284CF7-0D04-4216-83FE-4B1F9CA94207"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_15:*:*:*:*:*:*",
+                                        "matchCriteriaId": "CA2CE223-AA49-49E6-AC32-59270EFF55AD"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_16:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4830D6A9-AF74-480C-8F69-8648CD619980"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_17:*:*:*:*:*:*",
+                                        "matchCriteriaId": "079E1E3F-FF25-4B0D-AC98-191D6455A014"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_18:*:*:*:*:*:*",
+                                        "matchCriteriaId": "29805EC7-6403-44B9-91EC-109C087E98EB"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_19:*:*:*:*:*:*",
+                                        "matchCriteriaId": "28FCA0E8-7D27-4746-9731-91B834CA3E64"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_2:*:*:*:*:*:*",
+                                        "matchCriteriaId": "996163E7-6F3F-4D3B-AEA4-62A7F7E1F54D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_20:*:*:*:*:*:*",
+                                        "matchCriteriaId": "19C1EE0C-B8DD-4B91-BE4B-1C42D72FB718"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_21:*:*:*:*:*:*",
+                                        "matchCriteriaId": "3BE427A4-B0C2-4064-8234-29426325C348"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_22:*:*:*:*:*:*",
+                                        "matchCriteriaId": "449CE85B-E599-44D3-A7C1-5133F6A55E86"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_23:*:*:*:*:*:*",
+                                        "matchCriteriaId": "FF76AEDA-E574-40ED-B64F-8FDEF8CAC802"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_3:*:*:*:*:*:*",
+                                        "matchCriteriaId": "FE401B0A-DDE4-4A36-8E27-6DB14E094BE2"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_4:*:*:*:*:*:*",
+                                        "matchCriteriaId": "450319C4-7C8F-43B7-B7F8-80DA4F1F2817"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_5:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23015889-48AF-40A5-862F-290E73A54E77"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_6:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4FC34516-D7E7-4AD9-9B45-5474831548E0"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_7:*:*:*:*:*:*",
+                                        "matchCriteriaId": "5211792E-5292-41C0-B7E9-8AA63EC606EE"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_8:*:*:*:*:*:*",
+                                        "matchCriteriaId": "075E907F-AF2F-4C31-86C7-51972BE412A1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2016:cumulative_update_9:*:*:*:*:*:*",
+                                        "matchCriteriaId": "69AF19DC-3D65-49A8-A85F-511085CDF27B"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_1:*:*:*:*:*:*",
+                                        "matchCriteriaId": "051DE6C4-7456-4C42-BC51-253208AADB4E"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_10:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B4185347-EEDD-4239-9AB3-410E2EC89D2A"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_11:*:*:*:*:*:*",
+                                        "matchCriteriaId": "435343A4-BF10-461A-ABF2-D511A5FBDA75"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_12:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B23C8E3E-5243-4DA6-B9AA-F6053084B55E"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_13:*:*:*:*:*:*",
+                                        "matchCriteriaId": "583745C7-B802-4CBE-BD88-B5B9AF9B5371"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_14:*:*:*:*:*:*",
+                                        "matchCriteriaId": "8C98993B-82A5-48CC-947F-896CEA0CDB7F"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_15:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7166BCE0-1D55-46B2-96B9-250AB4BB6291"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_2:*:*:*:*:*:*",
+                                        "matchCriteriaId": "EE320413-D2C9-4B28-89BF-361B44A3F0FF"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_3:*:*:*:*:*:*",
+                                        "matchCriteriaId": "104F96DC-E280-4E0A-8586-B043B55888C2"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_4:*:*:*:*:*:*",
+                                        "matchCriteriaId": "73B3B3FE-7E85-4B86-A983-2C410FFEF4B8"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_5:*:*:*:*:*:*",
+                                        "matchCriteriaId": "8A9FB275-7F17-48B2-B528-BE89309D2AF5"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_6:*:*:*:*:*:*",
+                                        "matchCriteriaId": "D4AB3C25-CEA8-4D66-AEE4-953C8B17911A"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_7:*:*:*:*:*:*",
+                                        "matchCriteriaId": "36CE5C6D-9A04-41F5-AE7C-265779833649"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_8:*:*:*:*:*:*",
+                                        "matchCriteriaId": "44ECF39A-1DE1-4870-A494-06A53494338D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server:2019:cumulative_update_9:*:*:*:*:*:*",
+                                        "matchCriteriaId": "71CDF29B-116B-4DE2-AFD0-B62477FF0AEB"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:exchange_server_subscription_edition:*:*:*:*:*:*:*:*",
+                                        "versionEndIncluding": "15.02.2562.057",
+                                        "matchCriteriaId": "7000E249-58EC-497E-8881-C5F28DCB0887"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+                        "source": "secure@microsoft.com",
+                        "tags": [
+                            "Patch",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "location": {
+                    "lat": 47.674,
+                    "lng": -122.1215,
+                    "country": "USA"
+                }
+            }
+        },
+        {
+            "cve": {
                 "id": "CVE-2026-139934",
                 "sourceIdentifier": "secure@microsoft.com",
                 "published": "2026-12-04T00:19:11.340",
@@ -127,8 +475,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.014990000",
-                    "percentile": "0.751510000"
+                    "epss": "0.028270000",
+                    "percentile": "0.870910000"
                 },
                 "location": {
                     "lat": 47.674,
@@ -375,12 +723,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.006970000",
-                    "percentile": "0.544340000"
+                    "epss": "0.030630000",
+                    "percentile": "0.880740000"
                 },
                 "location": {
-                    "lat": 7.194153785705566,
-                    "lng": 37.19415831565857,
+                    "lat": 16.471453428268433,
+                    "lng": 46.4714572429657,
                     "country": "Unknown"
                 }
             }
@@ -662,12 +1010,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.006050000",
-                    "percentile": "0.504100000"
+                    "epss": "0.025270000",
+                    "percentile": "0.854610000"
                 },
                 "location": {
-                    "lat": 7.194164752960205,
-                    "lng": 37.19416546821594,
+                    "lat": 16.471462965011597,
+                    "lng": 46.47146415710449,
                     "country": "Unknown"
                 }
             }
@@ -883,11 +1231,11 @@
                 ],
                 "epss": {
                     "epss": "0.018410000",
-                    "percentile": "0.797330000"
+                    "percentile": "0.797940000"
                 },
                 "location": {
-                    "lat": 7.194171905517578,
-                    "lng": 37.19417214393616,
+                    "lat": 16.47146964073181,
+                    "lng": 46.47146964073181,
                     "country": "Unknown"
                 }
             }
@@ -1148,12 +1496,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.008570000",
-                    "percentile": "0.596790000"
+                    "epss": "0.009200000",
+                    "percentile": "0.615930000"
                 },
                 "location": {
-                    "lat": 7.1941773891448975,
-                    "lng": 37.19417762756348,
+                    "lat": 16.471474409103394,
+                    "lng": 46.471474409103394,
                     "country": "Unknown"
                 }
             }
@@ -1356,11 +1704,11 @@
                 ],
                 "epss": {
                     "epss": "0.553200000",
-                    "percentile": "0.990520000"
+                    "percentile": "0.990550000"
                 },
                 "location": {
-                    "lat": 7.1941819190979,
-                    "lng": 37.19418215751648,
+                    "lat": 16.47147822380066,
+                    "lng": 46.47147846221924,
                     "country": "Unknown"
                 }
             }
@@ -1592,12 +1940,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.227430000",
-                    "percentile": "0.977850000"
+                    "epss": "0.401930000",
+                    "percentile": "0.986770000"
                 },
                 "location": {
-                    "lat": 7.194187164306641,
-                    "lng": 37.19418740272522,
+                    "lat": 16.471482515335083,
+                    "lng": 46.47148251533508,
                     "country": "Unknown"
                 }
             }
@@ -1827,12 +2175,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.711950000",
-                    "percentile": "0.994190000"
+                    "epss": "0.385070000",
+                    "percentile": "0.986170000"
                 },
                 "location": {
-                    "lat": 7.1941916942596436,
-                    "lng": 37.19419193267822,
+                    "lat": 16.471487283706665,
+                    "lng": 46.471487283706665,
                     "country": "Unknown"
                 }
             }
@@ -1997,11 +2345,11 @@
                 ],
                 "epss": {
                     "epss": "0.055590000",
-                    "percentile": "0.930670000"
+                    "percentile": "0.930900000"
                 },
                 "location": {
-                    "lat": 7.1941962242126465,
-                    "lng": 37.194196462631226,
+                    "lat": 16.47149133682251,
+                    "lng": 46.47149157524109,
                     "country": "Unknown"
                 }
             }
@@ -2164,11 +2512,11 @@
                 ],
                 "epss": {
                     "epss": "0.018220000",
-                    "percentile": "0.795120000"
+                    "percentile": "0.795740000"
                 },
                 "location": {
-                    "lat": 7.1942009925842285,
-                    "lng": 37.19420099258423,
+                    "lat": 16.471495389938354,
+                    "lng": 46.471495628356934,
                     "country": "Unknown"
                 }
             }
@@ -2387,11 +2735,11 @@
                 ],
                 "epss": {
                     "epss": "0.333240000",
-                    "percentile": "0.984120000"
+                    "percentile": "0.984170000"
                 },
                 "location": {
-                    "lat": 7.1942055225372314,
-                    "lng": 37.19420552253723,
+                    "lat": 16.471499919891357,
+                    "lng": 46.471500396728516,
                     "country": "Unknown"
                 }
             }
@@ -2573,11 +2921,11 @@
                 ],
                 "epss": {
                     "epss": "0.050920000",
-                    "percentile": "0.925840000"
+                    "percentile": "0.926080000"
                 },
                 "location": {
-                    "lat": 7.194210052490234,
-                    "lng": 37.19421029090881,
+                    "lat": 16.471503973007202,
+                    "lng": 46.47150421142578,
                     "country": "Unknown"
                 }
             }
@@ -2779,12 +3127,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.021840000",
-                    "percentile": "0.829990000"
+                    "epss": "0.022020000",
+                    "percentile": "0.831900000"
                 },
                 "location": {
-                    "lat": 7.194214344024658,
-                    "lng": 37.19421458244324,
+                    "lat": 16.471508502960205,
+                    "lng": 46.471508502960205,
                     "country": "Unknown"
                 }
             }
@@ -2986,12 +3334,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.029400000",
-                    "percentile": "0.875580000"
+                    "epss": "0.029640000",
+                    "percentile": "0.876930000"
                 },
                 "location": {
-                    "lat": 7.194218158721924,
-                    "lng": 37.1942183971405,
+                    "lat": 16.47151231765747,
+                    "lng": 46.47151231765747,
                     "country": "Unknown"
                 }
             }
@@ -3137,11 +3485,11 @@
                 ],
                 "epss": {
                     "epss": "0.009730000",
-                    "percentile": "0.632240000"
+                    "percentile": "0.633260000"
                 },
                 "location": {
-                    "lat": 7.194222927093506,
-                    "lng": 37.194223165512085,
+                    "lat": 16.471516370773315,
+                    "lng": 46.471516370773315,
                     "country": "Unknown"
                 }
             }
@@ -3287,11 +3635,11 @@
                 ],
                 "epss": {
                     "epss": "0.009030000",
-                    "percentile": "0.609840000"
+                    "percentile": "0.610910000"
                 },
                 "location": {
-                    "lat": 7.194226980209351,
-                    "lng": 37.19422721862793,
+                    "lat": 16.47152018547058,
+                    "lng": 46.47152018547058,
                     "country": "Unknown"
                 }
             }
@@ -3437,11 +3785,11 @@
                 ],
                 "epss": {
                     "epss": "0.011280000",
-                    "percentile": "0.674330000"
+                    "percentile": "0.675340000"
                 },
                 "location": {
-                    "lat": 7.194231271743774,
-                    "lng": 37.19423151016235,
+                    "lat": 16.47152352333069,
+                    "lng": 46.47152376174927,
                     "country": "Unknown"
                 }
             }
@@ -3607,11 +3955,11 @@
                 ],
                 "epss": {
                     "epss": "0.015510000",
-                    "percentile": "0.759620000"
+                    "percentile": "0.760320000"
                 },
                 "location": {
-                    "lat": 7.194236516952515,
-                    "lng": 37.194236755371094,
+                    "lat": 16.471527338027954,
+                    "lng": 46.471527338027954,
                     "country": "Unknown"
                 }
             }
@@ -3777,282 +4125,33 @@
                 ],
                 "epss": {
                     "epss": "0.124220000",
-                    "percentile": "0.963250000"
+                    "percentile": "0.963370000"
                 },
                 "location": {
-                    "lat": 7.19424033164978,
-                    "lng": 37.19424057006836,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-132224",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-18T16:18:15.627",
-                "lastModified": "2026-11-25T05:18:30.523",
-                "vulnStatus": "Analyzed",
-                "cveTags": [
-                    {
-                        "sourceIdentifier": "cve@mitre.org",
-                        "tags": [
-                            "exclusively-hosted-service"
-                        ]
-                    }
-                ],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Optimizely Web Experimentation before 2026-11-17 mishandles the account signup flow, leading to presence of attacker-controlled code in the projectJS (aka Project JavaScript) field of certain cdn.optimizely.com assets."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Optimizely",
-                                "product": "Web Experimentation",
-                                "defaultStatus": "unaffected",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThan": "2026-11-17",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV40": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "4.0",
-                                "vectorString": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-                                "baseScore": 7.1,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "HIGH",
-                                "attackRequirements": "NONE",
-                                "privilegesRequired": "LOW",
-                                "userInteraction": "NONE",
-                                "vulnConfidentialityImpact": "NONE",
-                                "vulnIntegrityImpact": "HIGH",
-                                "vulnAvailabilityImpact": "NONE",
-                                "subConfidentialityImpact": "HIGH",
-                                "subIntegrityImpact": "HIGH",
-                                "subAvailabilityImpact": "NONE",
-                                "exploitMaturity": "NOT_DEFINED",
-                                "confidentialityRequirement": "NOT_DEFINED",
-                                "integrityRequirement": "NOT_DEFINED",
-                                "availabilityRequirement": "NOT_DEFINED",
-                                "modifiedAttackVector": "NOT_DEFINED",
-                                "modifiedAttackComplexity": "NOT_DEFINED",
-                                "modifiedAttackRequirements": "NOT_DEFINED",
-                                "modifiedPrivilegesRequired": "NOT_DEFINED",
-                                "modifiedUserInteraction": "NOT_DEFINED",
-                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
-                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
-                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
-                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
-                                "Safety": "NOT_DEFINED",
-                                "Automatable": "NOT_DEFINED",
-                                "Recovery": "NOT_DEFINED",
-                                "valueDensity": "NOT_DEFINED",
-                                "vulnerabilityResponseEffort": "NOT_DEFINED",
-                                "providerUrgency": "NOT_DEFINED"
-                            }
-                        }
-                    ],
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
-                                "baseScore": 8.7,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "LOW",
-                                "userInteraction": "REQUIRED",
-                                "scope": "CHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 2.3,
-                            "impactScore": 5.8
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-24T00:00:00+00:00",
-                                "id": "CVE-2026-132224",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-24",
-                "cisaActionDue": "2026-11-27",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-642"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:optimizely:web_experimentation:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "2026-11-17",
-                                        "matchCriteriaId": "6950E31E-D8B4-4D67-8390-D43379C40928"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://arstechnica.com/security/2026/11/malicious-code-delivered-through-optimizely-hits-visitors-to-hundreds-of-sites/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Press/Media Coverage"
-                        ]
-                    },
-                    {
-                        "url": "https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://github.com/brave/adblock-resources/pull/355",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Issue Tracking",
-                            "Mitigation",
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://news.ycombinator.com/item?id=50524767",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Issue Tracking",
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://scotthelme.co.uk/reflecting-on-the-optimizely-incident-and-why-we-keep-failing/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://status.optimizely.com/incidents/ftw0fh9wx43z",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://therecord.media/optimizely-malicious-code-customer-sites",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Press/Media Coverage"
-                        ]
-                    },
-                    {
-                        "url": "https://www.thatprivacyguy.com/blog/optimizely-bbc-cnn-consent/",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132224",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.011210000",
-                    "percentile": "0.672910000"
-                },
-                "location": {
-                    "lat": 7.194244623184204,
-                    "lng": 37.194244623184204,
+                    "lat": 16.471530437469482,
+                    "lng": 46.47153067588806,
                     "country": "Unknown"
                 }
             }
         }
     ],
     "cisa_kev": [
+        {
+            "cveID": "CVE-2026-145693",
+            "vendorProject": "Microsoft",
+            "product": "Exchange Server",
+            "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+            "dateAdded": "2026-12-07",
+            "shortDescription": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-10",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "Immediately apply and verify Microsoft\u2019s recommended mitigations. Apply the permanent security update as soon as it becomes available. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ; https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588?utm_source=chatgpt.com ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+            "cwes": [
+                "CWE-79"
+            ]
+        },
         {
             "cveID": "CVE-2026-139934",
             "vendorProject": "Microsoft",
@@ -32865,7 +32964,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-06T19:39:45.957460",
+    "last_updated": "2026-12-08T00:57:53.732970",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
