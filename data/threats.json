@@ -2,6 +2,2019 @@
     "nvd_cves": [
         {
             "cve": {
+                "id": "CVE-2026-52910",
+                "sourceIdentifier": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                "published": "2026-06-19T15:16:35.487",
+                "lastModified": "2026-12-09T21:41:48.300",
+                "vulnStatus": "Modified",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free reuseport cBPF prog after RCU grace period.\n\nEulgyu Kim reported the splat below with a repro. [0]\n\nThe repro sets up a UDP reuseport group with a cBPF prog and\nreplaces it with a new one while another thread is sending\na UDP packet to the group.\n\nThe reuseport prog is freed by sk_reuseport_prog_free().\nbpf_prog_put() is called for \"e\"BPF prog to destruct through\nmultiple stages while cBPF prog is freed immediately by\nbpf_release_orig_filter() and bpf_prog_free().\n\nIf a reuseport prog is detached from the setsockopt() path\n(reuseport_attach_prog() or reuseport_detach_prog()),\nsk_reuseport_prog_free() is called without waiting for RCU\nreaders to complete, resulting in various bugs.\n\nLet's defer freeing the reuseport cBPF prog after one RCU\ngrace period.\n\nNote \"e\"BPF prog is safe as is unless the fast path starts\nto touch fields destroyed in bpf_prog_put_deferred() and\n__bpf_prog_put_noref().\n\n[0]:\nBUG: KASAN: vmalloc-out-of-bounds in reuseport_select_sock+0xedc/0x1220 net/core/sock_reuseport.c:596\nRead of size 4 at addr ffffc9000051e004 by task slowme/10208\nCPU: 6 UID: 1000 PID: 10208 Comm: slowme Not tainted 7.0.0-geb7ac95ff75e #32 PREEMPT(full)\nHardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014\nCall Trace:\n <IRQ>\n dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120\n print_address_description mm/kasan/report.c:378 [inline]\n print_report+0xca/0x240 mm/kasan/report.c:482\n kasan_report+0x118/0x150 mm/kasan/report.c:595\n reuseport_select_sock+0xedc/0x1220 net/core/sock_reuseport.c:596\n udp4_lib_lookup2+0x3bc/0x950 net/ipv4/udp.c:495\n __udp4_lib_lookup+0x768/0xe20 net/ipv4/udp.c:723\n __udp4_lib_lookup_skb+0x297/0x390 net/ipv4/udp.c:752\n __udp4_lib_rcv+0x1312/0x2620 net/ipv4/udp.c:2752\n ip_protocol_deliver_rcu+0x282/0x440 net/ipv4/ip_input.c:207\n ip_local_deliver_finish+0x3bb/0x6f0 net/ipv4/ip_input.c:241\n NF_HOOK+0x30c/0x3a0 include/linux/netfilter.h:318\n NF_HOOK+0x30c/0x3a0 include/linux/netfilter.h:318\n __netif_receive_skb_one_core net/core/dev.c:6181 [inline]\n __netif_receive_skb net/core/dev.c:6294 [inline]\n process_backlog+0xaa4/0x1960 net/core/dev.c:6645\n __napi_poll+0xae/0x340 net/core/dev.c:7709\n napi_poll net/core/dev.c:7772 [inline]\n net_rx_action+0x5d7/0xf50 net/core/dev.c:7929\n handle_softirqs+0x22b/0x870 kernel/softirq.c:622\n do_softirq+0x76/0xd0 kernel/softirq.c:523\n </IRQ>\n <TASK>\n __local_bh_enable_ip+0xf8/0x130 kernel/softirq.c:450\n local_bh_enable include/linux/bottom_half.h:33 [inline]\n rcu_read_unlock_bh include/linux/rcupdate.h:924 [inline]\n __dev_queue_xmit+0x1dd7/0x3710 net/core/dev.c:4890\n neigh_output include/net/neighbour.h:556 [inline]\n ip_finish_output2+0xca9/0x1070 net/ipv4/ip_output.c:237\n NF_HOOK_COND include/linux/netfilter.h:307 [inline]\n ip_output+0x29f/0x450 net/ipv4/ip_output.c:438\n ip_send_skb+0x45/0xc0 net/ipv4/ip_output.c:1508\n udp_send_skb+0xb04/0x1510 net/ipv4/udp.c:1195\n udp_sendmsg+0x1a71/0x2350 net/ipv4/udp.c:1485\n sock_sendmsg_nosec net/socket.c:727 [inline]\n __sock_sendmsg net/socket.c:742 [inline]\n __sys_sendto+0x554/0x680 net/socket.c:2206\n __do_sys_sendto net/socket.c:2213 [inline]\n __se_sys_sendto net/socket.c:2209 [inline]\n __x64_sys_sendto+0xde/0x100 net/socket.c:2209\n do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]\n do_syscall_64+0x160/0xf80 arch/x86/entry/syscall_64.c:94\n entry_SYSCALL_64_after_hwframe+0x77/0x7f\nRIP: 0033:0x415a2d\nCode: b3 66 2e 0f 1f 84 00 00 00 00 00 66 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48\nRSP: 002b:00007f6bc31e41e8 EFLAGS: 00000212 ORIG_RAX: 000000000000002c\nRAX: ffffffffffffffda RBX: 00007f6bc31e4cdc RCX: 0000000000415a2d\nRDX: 0000000000000001 RSI: 00007f6bc31e421f RDI: 0000000000000003\nRBP: 00007f6bc31e4240 R08: 00007f6bc31e4220 R09: 0000000000000010\nR10: 0000000000000000 R11: \n---truncated---"
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                        "affectedData": [
+                            {
+                                "vendor": "Linux",
+                                "product": "Linux",
+                                "defaultStatus": "unaffected",
+                                "programFiles": [
+                                    "net/core/filter.c"
+                                ],
+                                "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+                                "versions": [
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "08264d5bba0bdd3a79bc2984fee09286aba0c4eb",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "fec41484e7c2aa7ded44c541bba98872be937754",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "c3e3fddda6b5d9ba505d218b4055e7d8a282ac57",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "f8b8f1d4bb76098e87b8269a0631019648330e6d",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "298db6167f81e9c470a57cf652e4e47757b4293e",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "87dfb977bdb6eaa47e9993a34e18f44970f88b1f",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "90e47dc5c572d1c73971ac51c7428803f42b78eb",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "538950a1b7527a0a52ccd9337e3fcd304f027f13",
+                                        "lessThan": "18fc650ccd7fe3376eca89203668cfb8268f60df",
+                                        "versionType": "git",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Linux",
+                                "product": "Linux",
+                                "defaultStatus": "affected",
+                                "programFiles": [
+                                    "net/core/filter.c"
+                                ],
+                                "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+                                "versions": [
+                                    {
+                                        "version": "4.5",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "0",
+                                        "lessThan": "4.5",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "5.10.259",
+                                        "lessThanOrEqual": "5.10.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "5.15.210",
+                                        "lessThanOrEqual": "5.15.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "6.1.176",
+                                        "lessThanOrEqual": "6.1.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "6.6.143",
+                                        "lessThanOrEqual": "6.6.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "6.12.94",
+                                        "lessThanOrEqual": "6.12.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "6.18.36",
+                                        "lessThanOrEqual": "6.18.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "7.0.13",
+                                        "lessThanOrEqual": "7.0.*",
+                                        "versionType": "semver",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "7.1",
+                                        "lessThanOrEqual": "*",
+                                        "versionType": "original_commit_for_fix",
+                                        "status": "unaffected"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+                        "affectedData": [
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 10",
+                                "defaultStatus": "affected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:10"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 6",
+                                "defaultStatus": "unknown",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:6"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 7",
+                                "defaultStatus": "unaffected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:7"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 7",
+                                "defaultStatus": "unaffected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel-rt",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:7"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 8",
+                                "defaultStatus": "affected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:8"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 8",
+                                "defaultStatus": "affected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel-rt",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:8"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 9",
+                                "defaultStatus": "affected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:9"
+                                ]
+                            },
+                            {
+                                "vendor": "Red Hat",
+                                "product": "Red Hat Enterprise Linux 9",
+                                "defaultStatus": "affected",
+                                "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                                "packageName": "kernel-rt",
+                                "cpes": [
+                                    "cpe:/o:redhat:enterprise_linux:9"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+                        "affectedData": [
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP (6ES7518-4AX00-1AB0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.6",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP (6ES7518-4AX00-1AB0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.7",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP (6ES7518-4AX00-1AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.6",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP (6ES7518-4AX00-1AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.7",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP (6ES7518-4FX00-1AB0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.6",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP (6ES7518-4FX00-1AB0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.7",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP (6ES7518-4FX00-1AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.6",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP (6ES7518-4FX00-1AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.7",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIMATIC S7-1500 TM MFP - GNU/Linux subsystem",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "0",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIPLUS S7-1500 CPU 1518-4 PN/DP MFP (6AG1518-4AX00-4AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.6",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Siemens",
+                                "product": "SIPLUS S7-1500 CPU 1518-4 PN/DP MFP (6AG1518-4AX00-4AC0)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "V3.1.7",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 7.8,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "LOCAL",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "LOW",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 1.8,
+                            "impactScore": 5.9
+                        },
+                        {
+                            "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 6.4,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "LOCAL",
+                                "attackComplexity": "HIGH",
+                                "privilegesRequired": "HIGH",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 0.5,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-09T21:26:49.058031Z",
+                                "id": "CVE-2026-52910",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-09",
+                "cisaActionDue": "2026-12-12",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "nvd@nist.gov",
+                        "type": "Primary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-125"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-362"
+                            },
+                            {
+                                "lang": "en",
+                                "value": "CWE-416"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-364"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "4.5",
+                                        "versionEndExcluding": "5.10.259",
+                                        "matchCriteriaId": "49A9457D-DA96-491F-96F5-C78397CA6014"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "5.11",
+                                        "versionEndExcluding": "5.15.210",
+                                        "matchCriteriaId": "5E938CDF-D1C4-43D0-98DC-9E11B6B55801"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "5.16",
+                                        "versionEndExcluding": "6.1.176",
+                                        "matchCriteriaId": "C4446623-5F2B-4DD8-8666-9FAAC285A757"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "6.2",
+                                        "versionEndExcluding": "6.6.143",
+                                        "matchCriteriaId": "9062F1CD-CAD6-4EA2-A73F-C06D4A887B8C"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "6.7",
+                                        "versionEndExcluding": "6.12.94",
+                                        "matchCriteriaId": "85421C0C-ABDE-4357-971C-67F9087DE1B9"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "6.13",
+                                        "versionEndExcluding": "6.18.36",
+                                        "matchCriteriaId": "389025D2-958D-41BD-BD96-70ED1033A9F3"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "6.19",
+                                        "versionEndExcluding": "7.0.13",
+                                        "matchCriteriaId": "6A64BF9F-3BCA-42FD-98CB-8F03474D2B1E"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:7.1:rc1:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B1EF7059-E670-45F4-B422-54C40FA86390"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:linux:linux_kernel:7.1:rc2:*:*:*:*:*:*",
+                                        "matchCriteriaId": "0D38F0BF-A728-4133-A358-D44A2F7EE6D6"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/18fc650ccd7fe3376eca89203668cfb8268f60df",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/87dfb977bdb6eaa47e9993a34e18f44970f88b1f",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/90e47dc5c572d1c73971ac51c7428803f42b78eb",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/c3e3fddda6b5d9ba505d218b4055e7d8a282ac57",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/f8b8f1d4bb76098e87b8269a0631019648330e6d",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://git.kernel.org/stable/c/fec41484e7c2aa7ded44c541bba98872be937754",
+                        "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67"
+                    },
+                    {
+                        "url": "https://access.redhat.com/security/cve/CVE-2026-52910",
+                        "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+                    },
+                    {
+                        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2490779",
+                        "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+                    },
+                    {
+                        "url": "https://cert-portal.siemens.com/productcert/html/ssa-019113.html",
+                        "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e"
+                    },
+                    {
+                        "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+                        "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e"
+                    },
+                    {
+                        "url": "https://cert-portal.siemens.com/productcert/html/ssa-784472.html",
+                        "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e"
+                    },
+                    {
+                        "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json",
+                        "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52910",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    },
+                    {
+                        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.001570000",
+                    "percentile": "0.049790000"
+                },
+                "location": {
+                    "lat": 45.5231,
+                    "lng": -122.6765,
+                    "country": "Global"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-142748",
+                "sourceIdentifier": "secure@microsoft.com",
+                "published": "2026-12-08T18:23:30.160",
+                "lastModified": "2026-12-09T20:39:21.980",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 3.5",
+                                "platforms": [
+                                    "Windows 11 version 26H1"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "3.5.0",
+                                        "lessThan": "2.0.50727.9192",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2",
+                                "platforms": [
+                                    "Windows 10 version 1607",
+                                    "Windows Server 2016",
+                                    "Windows Server 2019"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "3.0.0.0",
+                                        "lessThan": "2.0.50727.8990 AND 4.7.4152.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 3.5 AND 4.7.2",
+                                "platforms": [
+                                    "Windows 10 version 1809"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "4.7.0",
+                                        "lessThan": "2.0.50727.9077 AND 4.7.4152.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 3.5 AND 4.8",
+                                "platforms": [
+                                    "Windows 10 version 1809",
+                                    "Windows 10 version 21H2",
+                                    "Windows 10 version 22H2",
+                                    "Windows Server 2019",
+                                    "Windows Server 2022"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "4.8.0",
+                                        "lessThan": "2.0.50727.9077 AND 4.8.4813.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 3.5 AND 4.8.1",
+                                "platforms": [
+                                    "Windows 10 version 21H2",
+                                    "Windows 10 version 22H2",
+                                    "Windows 11 version 24H2",
+                                    "Windows 11 version 25H2",
+                                    "Windows 11 version 26H2",
+                                    "Windows Server 2022",
+                                    "Windows Server 2025"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "4.8.1",
+                                        "lessThan": "2.0.50727.9192 AND 4.8.9366.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 4.8",
+                                "platforms": [
+                                    "Windows 10 version 1607",
+                                    "Windows Server 2016"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "4.8.0",
+                                        "lessThan": "4.8.4813.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Microsoft",
+                                "product": "Microsoft .NET Framework 4.8.1",
+                                "platforms": [
+                                    "Windows 11 version 26H1"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "4.8.0.0",
+                                        "lessThan": "4.8.9366.0",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "secure@microsoft.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-09T17:51:28.564680Z",
+                                "id": "CVE-2026-142748",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-09",
+                "cisaActionDue": "2026-12-12",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "secure@microsoft.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-94"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.6.2:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "A16AD2B0-2189-4E8E-B7FC-CE598CA1CB2D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "734112B3-1383-4BE3-8721-C0F84566B764"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.1:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "36B0E40A-84EF-4099-A395-75D6B8CDA196"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                                        "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "A529CED5-0DF0-4203-85C0-894CAF37E159"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_11_25h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "9CCAC090-0001-4ED9-897A-EB4500A39E7C"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_11_26h2:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "99532A23-C809-4BE1-BB05-44EDA733F1C2"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "C2145B2C-E779-4CB3-8D0E-0786DD5A7EE1"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+                        "source": "secure@microsoft.com",
+                        "tags": [
+                            "Patch",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://nemesiis.org",
+                        "source": "af854a3a-2127-422b-91ae-364da2661108",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.aikido.dev/blog/nemesiis",
+                        "source": "af854a3a-2127-422b-91ae-364da2661108",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+                        "source": "af854a3a-2127-422b-91ae-364da2661108",
+                        "tags": [
+                            "Mitigation",
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.slcyber.io/research/nemesiis",
+                        "source": "af854a3a-2127-422b-91ae-364da2661108",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.091760000",
+                    "percentile": "0.955070000"
+                },
+                "location": {
+                    "lat": 47.674,
+                    "lng": -122.1215,
+                    "country": "USA"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-145717",
+                "sourceIdentifier": "f5sirt@f5.com",
+                "published": "2026-12-09T15:56:16.117",
+                "lastModified": "2026-12-09T21:41:35.057",
+                "vulnStatus": "Modified",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "f5sirt@f5.com",
+                        "affectedData": [
+                            {
+                                "vendor": "F5",
+                                "product": "BIG-IP",
+                                "defaultStatus": "unknown",
+                                "modules": [
+                                    "APM"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "21.1.0",
+                                        "lessThan": "21.1.0.4.0.48.3-EHF",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "17.5.0",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected",
+                                        "changes": [
+                                            {
+                                                "at": "17.5.1.11.0.177.12-EHF",
+                                                "status": "unaffected"
+                                            },
+                                            {
+                                                "at": "17.5.1.10.0.104.35-EHF",
+                                                "status": "unaffected"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "version": "17.1.0",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected",
+                                        "changes": [
+                                            {
+                                                "at": "17.1.3.7.0.57.4-EHF",
+                                                "status": "unaffected"
+                                            },
+                                            {
+                                                "at": "17.1.3.6.0.17.20-EHF",
+                                                "status": "unaffected"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "f5sirt@f5.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.3,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "NONE",
+                                "subIntegrityImpact": "NONE",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "f5sirt@f5.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-09T17:51:32.232497Z",
+                                "id": "CVE-2026-145717",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-09",
+                "cisaActionDue": "2026-12-12",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "f5sirt@f5.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-95"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:f5:big-ip_access_policy_manager:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "17.1.0",
+                                        "versionEndIncluding": "17.1.3",
+                                        "matchCriteriaId": "84ACD36F-E97D-4DDA-A8FD-D911095C1035"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:f5:big-ip_access_policy_manager:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "17.5.0",
+                                        "versionEndIncluding": "17.5.1",
+                                        "matchCriteriaId": "BD71EC53-8ABC-410F-B031-0B3288D2E8DF"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:f5:big-ip_access_policy_manager:21.1.0:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "8D26D424-54C1-4B2C-BBB8-C79E925BED7F"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://my.f5.com/manage/s/article/K000163963",
+                        "source": "f5sirt@f5.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145717",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    }
+                ],
+                "location": {
+                    "lat": 1.0567760467529297,
+                    "lng": 31.056779623031616,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-144435",
+                "sourceIdentifier": "f5sirt@f5.com",
+                "published": "2026-12-09T15:56:15.900",
+                "lastModified": "2026-12-09T20:39:26.007",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Description:\nWhen the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network.\n\nImportant: We have learned that this vulnerability has been exploited.\n\nImpact: \nThis vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "f5sirt@f5.com",
+                        "affectedData": [
+                            {
+                                "vendor": "F5",
+                                "product": "F5 AI Guardrails and Red Team",
+                                "defaultStatus": "unknown",
+                                "modules": [
+                                    "Web Interface"
+                                ],
+                                "platforms": [
+                                    "All"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "10.102.0.7",
+                                        "lessThan": "10.160.5.1",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "f5sirt@f5.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 8.5,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "HIGH",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "NONE",
+                                "subConfidentialityImpact": "NONE",
+                                "subIntegrityImpact": "NONE",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "f5sirt@f5.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+                                "baseScore": 6.5,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "HIGH",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 1.2,
+                            "impactScore": 5.2
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-09T17:51:34.091132Z",
+                                "id": "CVE-2026-144435",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-09",
+                "cisaActionDue": "2026-12-23",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "f5sirt@f5.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-918"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:f5:ai_guardrails:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "10.102.0",
+                                        "versionEndExcluding": "10.160.5.1",
+                                        "matchCriteriaId": "EB9076FD-3EA8-4C37-BAA3-400B6C01F1D2"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:f5:ai_red_team:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "10.102.0",
+                                        "versionEndExcluding": "10.160.5.1",
+                                        "matchCriteriaId": "125026BA-0A4C-413C-BBBF-077C5176F9B9"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://my.f5.com/manage/s/article/K000163962",
+                        "source": "f5sirt@f5.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "location": {
+                    "lat": 1.0567853450775146,
+                    "lng": 31.056786060333252,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-131530",
+                "sourceIdentifier": "psirt@cisco.com",
+                "published": "2026-12-09T20:23:35.390",
+                "lastModified": "2026-12-09T20:58:14.560",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluated at most as Medium and that, if combined,&nbsp;could result in an attacker elevating privileges to root. The fixed software that is mentioned in this advisory blocks the whole attack chain."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "psirt@cisco.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Cisco",
+                                "product": "Cisco Secure Email",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "14.0.0-698",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "13.5.1-277",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "13.0.0-392",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "14.2.0-620",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "13.0.5-007",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "13.5.4-038",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "14.2.1-020",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "14.3.0-032",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.0.0-104",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.0.1-030",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.0-048",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.1-055",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.2-018",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.0-050",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.0.3-002",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.0-054",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.3-022",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.1-017",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.4-012",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.4-016",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.0.5-016",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.2-112",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.0.3-044",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "16.5.0-780",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "15.5.5-014",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "psirt@cisco.com",
+                            "type": "Primary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+                                "baseScore": 6.5,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "LOW",
+                                "integrityImpact": "LOW",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 2.5
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-09T17:51:37.910190Z",
+                                "id": "CVE-2026-131530",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-09",
+                "cisaActionDue": "2026-12-12",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "psirt@cisco.com",
+                        "type": "Primary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-95"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:13.0.0-392:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "FFEE94BE-6A3A-4873-BFCF-93E550F099A0"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:13.0.5-007:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "A787134E-F72F-4543-8F0E-3125A982BE3B"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:13.5.1-277:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "E8E06464-FA10-4AA0-8320-FED11EF0B5ED"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:13.5.4-038:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B6B6F533-7521-4DC1-8481-034E6CDE22DD"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:14.0.0-698:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "6A48B45C-E1B4-4524-A095-631C408044A0"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:14.2.0-620:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "A84B29E7-CB57-4DA8-BA2F-77AA4DB9C394"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:14.2.1-020:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "189C0A83-6BF1-45AD-ACC1-FB7561B901A9"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:14.3.0-032:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "6B09FBBD-C6BD-4BBD-8DF4-416D59E1E97C"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.0.0-104:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "943D850B-D6B1-4B02-BBF6-687C3FD80AAD"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.0.1-030:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "74FB1274-8F04-4A8A-986F-225BBA4553E0"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.0.3-002:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "E10CE9B3-6B35-49CB-8DB6-2AF2D4678417"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.0.5-016:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B2DF02D8-8240-4944-BCD5-07D1B630ABBC"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.0-048:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "05560A50-4EF9-42E9-B8B3-FC99C77089B8"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.1-055:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "421FFF79-BA3D-4968-928C-6F792E9A34AB"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.2-018:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "700129D1-EEB8-4A05-9E32-7C425CAA54F1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.3-022:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "D72D8A34-34BF-4390-B244-23AEAC08ACD5"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.4-012:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "BB44105D-02C0-42E4-AD8C-AA2115BFC975"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:15.5.5-014:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "28C8EF95-D454-4339-85E4-AD741E66EFFA"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.0-050:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "4C829294-B71F-4201-8BF0-623D45E93C7A"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.0-054:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7176E776-01D3-432F-BD8C-38B15AAF62F8"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.1-017:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "1DD8C8BF-8A29-4C1A-882E-0F02B9C41F2F"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.2-112:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "194B4F5C-32C4-4DCF-A104-C3FEDC47D1B9"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.3-044:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "15573074-E8AF-49AD-B9B3-E63953E17A78"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.0.4-016:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "081C0933-F6D9-4AF0-9E10-5298DA17E851"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:cisco:asyncos:16.5.0-780:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7C2C9F3D-004A-4EF1-9A12-8059BA9345EB"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:a:cisco:secure_email_gateway_virtual_appliance_c100v:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "5B6FBC8A-8187-4903-B786-6CF341C142B5"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:a:cisco:secure_email_gateway_virtual_appliance_c300v:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "68864429-9730-43E9-96C3-20B9035BB291"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:a:cisco:secure_email_gateway_virtual_appliance_c600v:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B52D8B2B-E9AE-4B02-87BD-9CF9FA95906A"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c190:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "547E3547-7946-4CDA-B83C-397BA2A64851"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c195:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7B1322B8-1CF9-4B17-9A58-38788051ED4F"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c390:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "2AEC20C6-EBD6-4DC1-AFED-42C165ED3F88"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c395:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "139A640B-1957-4953-AA88-9D373A5152D1"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c690:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "1B927280-353B-49B2-A87E-45D6602C423D"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c690x:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "B017D7F9-2297-4235-8DB8-0A29E1202254"
+                                    },
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:cisco:secure_email_gateway_c695:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "F08EA2AD-618B-4834-A52D-73F6A4502DF1"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+                        "source": "psirt@cisco.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131530",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "location": {
+                    "lat": 37.4084,
+                    "lng": -121.954,
+                    "country": "USA"
+                }
+            }
+        },
+        {
+            "cve": {
                 "id": "CVE-2026-145693",
                 "sourceIdentifier": "secure@microsoft.com",
                 "published": "2026-12-07T19:17:39.013",
@@ -343,7 +2356,7 @@
                 ],
                 "epss": {
                     "epss": "0.030580000",
-                    "percentile": "0.880660000"
+                    "percentile": "0.881420000"
                 },
                 "location": {
                     "lat": 47.674,
@@ -479,8 +2492,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.040360000",
-                    "percentile": "0.909480000"
+                    "epss": "0.097280000",
+                    "percentile": "0.956930000"
                 },
                 "location": {
                     "lat": 47.674,
@@ -728,11 +2741,11 @@
                 ],
                 "epss": {
                     "epss": "0.324360000",
-                    "percentile": "0.983800000"
+                    "percentile": "0.983910000"
                 },
                 "location": {
-                    "lat": -7.886035203933716,
-                    "lng": 142.11396980285645,
+                    "lat": 1.0568034648895264,
+                    "lng": 31.056803941726685,
                     "country": "Unknown"
                 }
             }
@@ -1015,11 +3028,11 @@
                 ],
                 "epss": {
                     "epss": "0.025270000",
-                    "percentile": "0.854740000"
+                    "percentile": "0.855650000"
                 },
                 "location": {
-                    "lat": -7.886023998260498,
-                    "lng": 142.11397743225098,
+                    "lat": 1.056807279586792,
+                    "lng": 31.05680751800537,
                     "country": "Unknown"
                 }
             }
@@ -1234,12 +3247,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.018410000",
-                    "percentile": "0.798110000"
+                    "epss": "0.048330000",
+                    "percentile": "0.923170000"
                 },
                 "location": {
-                    "lat": -7.886016845703125,
-                    "lng": 142.11398363113403,
+                    "lat": 1.056812047958374,
+                    "lng": 31.056812286376953,
                     "country": "Unknown"
                 }
             }
@@ -1501,11 +3514,11 @@
                 ],
                 "epss": {
                     "epss": "0.009200000",
-                    "percentile": "0.616180000"
+                    "percentile": "0.617870000"
                 },
                 "location": {
-                    "lat": -7.886011600494385,
-                    "lng": 142.1139886379242,
+                    "lat": 1.0568163394927979,
+                    "lng": 31.056816339492798,
                     "country": "Unknown"
                 }
             }
@@ -1708,11 +3721,11 @@
                 ],
                 "epss": {
                     "epss": "0.553200000",
-                    "percentile": "0.990560000"
+                    "percentile": "0.990620000"
                 },
                 "location": {
-                    "lat": -7.886007308959961,
-                    "lng": 142.11399292945862,
+                    "lat": 1.0568201541900635,
+                    "lng": 31.056820154190063,
                     "country": "Unknown"
                 }
             }
@@ -1945,11 +3958,11 @@
                 ],
                 "epss": {
                     "epss": "0.401930000",
-                    "percentile": "0.986780000"
+                    "percentile": "0.986870000"
                 },
                 "location": {
-                    "lat": -7.886003494262695,
-                    "lng": 142.1139965057373,
+                    "lat": 1.0568242073059082,
+                    "lng": 31.056824207305908,
                     "country": "Unknown"
                 }
             }
@@ -2180,11 +4193,11 @@
                 ],
                 "epss": {
                     "epss": "0.385070000",
-                    "percentile": "0.986180000"
+                    "percentile": "0.986270000"
                 },
                 "location": {
-                    "lat": -7.885999441146851,
-                    "lng": 142.11400055885315,
+                    "lat": 1.0568280220031738,
+                    "lng": 31.056828022003174,
                     "country": "Unknown"
                 }
             }
@@ -2348,12 +4361,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.547250000",
-                    "percentile": "0.990450000"
+                    "epss": "0.553430000",
+                    "percentile": "0.990630000"
                 },
                 "location": {
-                    "lat": -7.885995626449585,
-                    "lng": 142.11400485038757,
+                    "lat": 1.0568315982818604,
+                    "lng": 31.05683159828186,
                     "country": "Unknown"
                 }
             }
@@ -2516,11 +4529,11 @@
                 ],
                 "epss": {
                     "epss": "0.018220000",
-                    "percentile": "0.795910000"
+                    "percentile": "0.797200000"
                 },
                 "location": {
-                    "lat": -7.885990619659424,
-                    "lng": 142.11400961875916,
+                    "lat": 1.056835412979126,
+                    "lng": 31.056835412979126,
                     "country": "Unknown"
                 }
             }
@@ -2739,11 +4752,11 @@
                 ],
                 "epss": {
                     "epss": "0.333240000",
-                    "percentile": "0.984180000"
+                    "percentile": "0.984290000"
                 },
                 "location": {
-                    "lat": -7.885986089706421,
-                    "lng": 142.11401391029358,
+                    "lat": 1.0568394660949707,
+                    "lng": 31.05683946609497,
                     "country": "Unknown"
                 }
             }
@@ -2925,11 +4938,11 @@
                 ],
                 "epss": {
                     "epss": "0.050920000",
-                    "percentile": "0.926150000"
+                    "percentile": "0.926620000"
                 },
                 "location": {
-                    "lat": -7.885981798171997,
-                    "lng": 142.114018201828,
+                    "lat": 1.0568428039550781,
+                    "lng": 31.056842803955078,
                     "country": "Unknown"
                 }
             }
@@ -3132,1014 +5145,113 @@
                 ],
                 "epss": {
                     "epss": "0.022020000",
-                    "percentile": "0.832040000"
+                    "percentile": "0.833130000"
                 },
                 "location": {
-                    "lat": -7.885977506637573,
-                    "lng": 142.114022731781,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2023-25915",
-                "sourceIdentifier": "csirt@divd.nl",
-                "published": "2023-08-21T21:15:09.170",
-                "lastModified": "2026-12-03T21:17:47.557",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Due to improper input validation, an authenticated remote attacker could execute arbitrary commands on the target system."
-                    },
-                    {
-                        "lang": "es",
-                        "value": "Debido a una validaci\u00f3n de entrada incorrecta, un atacante remoto podr\u00eda ejecutar comandos arbitrarios en el sistema objetivo."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "csirt@divd.nl",
-                        "affectedData": [
-                            {
-                                "vendor": "Danfoss",
-                                "product": "AK-SM800A",
-                                "defaultStatus": "unaffected",
-                                "versions": [
-                                    {
-                                        "version": "< 3.3",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "csirt@divd.nl",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-                                "baseScore": 9.9,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "LOW",
-                                "userInteraction": "NONE",
-                                "scope": "CHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.1,
-                            "impactScore": 6.0
-                        },
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 8.8,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "LOW",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 2.8,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:54.413868Z",
-                                "id": "CVE-2023-25915",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-11-28",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "csirt@divd.nl",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-20"
-                            }
-                        ]
-                    },
-                    {
-                        "source": "nvd@nist.gov",
-                        "type": "Primary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "NVD-CWE-noinfo"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:danfoss:ak-sm_800a_firmware:*:*:*:*:*:*:*:*",
-                                        "versionEndIncluding": "3.3",
-                                        "matchCriteriaId": "0FE57274-BA94-492A-9D3A-A74F047E9EF4"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:danfoss:ak-sm_800a:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "A4EC90A1-18C1-4509-96DF-A528E2AF5989"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://csirt.divd.nl/CVE-2023-25915",
-                        "source": "csirt@divd.nl",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://csirt.divd.nl/DIVD-2023-00025",
-                        "source": "csirt@divd.nl",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://csirt.divd.nl/CVE-2023-25915",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://csirt.divd.nl/DIVD-2023-00025",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-25915",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.029640000",
-                    "percentile": "0.877030000"
-                },
-                "location": {
-                    "lat": -7.8859734535217285,
-                    "lng": 142.11402678489685,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133324",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-19T17:18:53.017",
-                "lastModified": "2026-12-03T21:17:58.867",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct an authentication bypass attack due to improper handling of authentication. A successful exploit could allow an attacker to bypass authentication and perform unauthorized actions within the context of the application. This is MTLVULN-1877."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Mitel",
-                                "product": "MiCollab",
-                                "defaultStatus": "unknown",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "10.3 (10.3.0.18)",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-                                "baseScore": 5.3,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "NONE",
-                                "integrityImpact": "LOW",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 1.4
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:51.124663Z",
-                                "id": "CVE-2026-133324",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-11-28",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Mitel MiCollab Not Failing Securely Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-636"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:mitel:micollab:*:*:*:*:*:-:*:*",
-                                        "versionEndIncluding": "10.3.0.18",
-                                        "matchCriteriaId": "962D1D1E-C6D0-429C-84E4-3C1B42708EB1"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Mitigation",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133324",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.009730000",
-                    "percentile": "0.633440000"
-                },
-                "location": {
-                    "lat": -7.885969400405884,
-                    "lng": 142.1140308380127,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133275",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-19T16:21:31.033",
-                "lastModified": "2026-12-03T21:17:57.343",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct an arbitrary file upload attack due to insufficient file type validation. A successful exploit could allow an attacker to upload arbitrary files to the target system. This is MTLVULN-1861."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Mitel",
-                                "product": "MiCollab",
-                                "defaultStatus": "unknown",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "10.3 (10.3.0.18)",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-                                "baseScore": 5.3,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "NONE",
-                                "integrityImpact": "LOW",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 1.4
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:52.208917Z",
-                                "id": "CVE-2026-133275",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-11-28",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-434"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:mitel:micollab:*:*:*:*:*:-:*:*",
-                                        "versionEndIncluding": "10.3.0.18",
-                                        "matchCriteriaId": "962D1D1E-C6D0-429C-84E4-3C1B42708EB1"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Mitigation",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133275",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.009030000",
-                    "percentile": "0.611140000"
-                },
-                "location": {
-                    "lat": -7.885965824127197,
-                    "lng": 142.11403441429138,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133311",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-19T17:18:52.740",
-                "lastModified": "2026-12-03T21:17:58.030",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker, with knowledge of a specific system-generated random identifier or pre-staged content, to conduct an unauthorized access attack due to improper authentication mechanisms. A successful exploit could allow an attacker to obtain sensitive information. The vulnerability is limited to the affected functionality and does not provide unrestricted access to arbitrary files elsewhere on the system. This is MTLVULN-1863."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Mitel",
-                                "product": "MiCollab",
-                                "defaultStatus": "unknown",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "10.3 (10.3.0.18)",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
-                                "baseScore": 5.9,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "HIGH",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "NONE",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 2.2,
-                            "impactScore": 3.6
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:55.605127Z",
-                                "id": "CVE-2026-133311",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-12-09",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Mitel MiCollab Weak Authentication Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-1390"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:mitel:micollab:*:*:*:*:*:-:*:*",
-                                        "versionEndIncluding": "10.3.0.18",
-                                        "matchCriteriaId": "962D1D1E-C6D0-429C-84E4-3C1B42708EB1"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Mitigation",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133311",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.011280000",
-                    "percentile": "0.675620000"
-                },
-                "location": {
-                    "lat": -7.885962247848511,
-                    "lng": 142.1140377521515,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133303",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-19T17:18:51.670",
-                "lastModified": "2026-12-03T21:17:57.667",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to leverage pre-staged malicious content to conduct an XML injection attack due to insufficient parameter validation. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. This is MTLVULN-1862."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Mitel",
-                                "product": "MiCollab",
-                                "defaultStatus": "unknown",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "10.3 (10.3.0.18)",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-                                "baseScore": 9.0,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "HIGH",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "CHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 2.2,
-                            "impactScore": 6.0
-                        },
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:56.699805Z",
-                                "id": "CVE-2026-133303",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "no"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-11-28",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Mitel MiCollab XML Injection Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-91"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:mitel:micollab:*:*:*:*:*:-:*:*",
-                                        "versionEndIncluding": "10.3.0.18",
-                                        "matchCriteriaId": "962D1D1E-C6D0-429C-84E4-3C1B42708EB1"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Mitigation",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.015510000",
-                    "percentile": "0.760540000"
-                },
-                "location": {
-                    "lat": -7.885958433151245,
-                    "lng": 142.11404180526733,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133323",
-                "sourceIdentifier": "cve@mitre.org",
-                "published": "2026-11-19T17:18:52.880",
-                "lastModified": "2026-12-03T21:17:58.523",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct a blind command injection attack due to insufficient parameter sanitization. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. This is MTLVULN-1864."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "cve@mitre.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Mitel",
-                                "product": "MiCollab",
-                                "defaultStatus": "unknown",
-                                "versions": [
-                                    {
-                                        "version": "0",
-                                        "lessThanOrEqual": "10.3 (10.3.0.18)",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "cve@mitre.org",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H",
-                                "baseScore": 10.0,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "CHANGED",
-                                "confidentialityImpact": "NONE",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.8
-                        },
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-11-26T04:55:49.998311Z",
-                                "id": "CVE-2026-133323",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-11-25",
-                "cisaActionDue": "2026-11-28",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "cve@mitre.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-78"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:mitel:micollab:*:*:*:*:*:-:*:*",
-                                        "versionEndIncluding": "10.3.0.18",
-                                        "matchCriteriaId": "962D1D1E-C6D0-429C-84E4-3C1B42708EB1"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
-                        "source": "cve@mitre.org",
-                        "tags": [
-                            "Mitigation",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.124220000",
-                    "percentile": "0.963390000"
-                },
-                "location": {
-                    "lat": -7.885955095291138,
-                    "lng": 142.11404514312744,
+                    "lat": 1.0568459033966064,
+                    "lng": 31.056846141815186,
                     "country": "Unknown"
                 }
             }
         }
     ],
     "cisa_kev": [
+        {
+            "cveID": "CVE-2026-23871",
+            "vendorProject": "Meta Platforms",
+            "product": "WhatsApp",
+            "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-23",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "No",
+            "notes": "https://www.whatsapp.com/security/advisories/2026 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+            "cwes": [
+                "CWE-20"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-52910",
+            "vendorProject": "Linux",
+            "product": "Kernel",
+            "vulnerabilityName": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+            "cwes": [
+                "CWE-362"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-142748",
+            "vendorProject": "Microsoft",
+            "product": ".NET Framework",
+            "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+            "cwes": [
+                "CWE-94"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-145717",
+            "vendorProject": "F5",
+            "product": "BIG-IP APM",
+            "vulnerabilityName": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://my.f5.com/manage/s/article/K000163963 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+            "cwes": [
+                "CWE-95"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-144435",
+            "vendorProject": "F5",
+            "product": "AI Guardrails and Red Team",
+            "vulnerabilityName": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-23",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "No",
+            "notes": "https://my.f5.com/manage/s/article/K000163962 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+            "cwes": [
+                "CWE-918"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-131530",
+            "vendorProject": "Cisco",
+            "product": "Secure Email Gateway",
+            "vulnerabilityName": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+            "dateAdded": "2026-12-09",
+            "shortDescription": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-12",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+            "cwes": [
+                "CWE-95"
+            ]
+        },
         {
             "cveID": "CVE-2026-145693",
             "vendorProject": "Microsoft",
@@ -4151,7 +5263,7 @@
             "dueDate": "2026-12-10",
             "knownRansomwareCampaignUse": "Unknown",
             "forensicTriage": "Yes",
-            "notes": "Immediately apply and verify Microsoft\u2019s recommended mitigations. Apply the permanent security update as soon as it becomes available. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ; https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588?utm_source=chatgpt.com ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+            "notes": "Immediately apply and verify Microsoft\u2019s recommended mitigations. Apply the permanent security update as soon as it becomes available. For more information, please see: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ; https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
             "cwes": [
                 "CWE-79"
             ]
@@ -32968,7 +34080,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-08T22:47:35.497735",
+    "last_updated": "2026-12-10T01:57:44.640487",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
