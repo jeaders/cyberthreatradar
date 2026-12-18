@@ -2,6 +2,796 @@
     "nvd_cves": [
         {
             "cve": {
+                "id": "CVE-2026-151754",
+                "sourceIdentifier": "mandiant-cve@google.com",
+                "published": "2026-12-16T21:22:07.210",
+                "lastModified": "2026-12-18T05:19:28.063",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operating-system commands with the privileges of the web service via causing crafted mail metadata to appear in a log processed by this endpoint. Exploitation requires the crafted log entry to be accepted and processed."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "mandiant-cve@google.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Barracuda Networks",
+                                "product": "Email Security Gateway (ESG)",
+                                "defaultStatus": "unaffected",
+                                "versions": [
+                                    {
+                                        "version": "0",
+                                        "lessThan": "9.4.0.033",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "mandiant-cve@google.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.2,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "PRESENT",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "NONE",
+                                "subIntegrityImpact": "NONE",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "nvd@nist.gov",
+                            "type": "Primary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-16T00:00:00+00:00",
+                                "id": "CVE-2026-151754",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-17",
+                "cisaActionDue": "2026-12-20",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "mandiant-cve@google.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-78"
+                            },
+                            {
+                                "lang": "en",
+                                "value": "CWE-306"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:barracuda:email_security_gateway_300_firmware:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "9.4.0.033",
+                                        "matchCriteriaId": "1D232DBC-E6A3-4994-9BF7-86BE5A9DC7CA"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:barracuda:email_security_gateway_300:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "824DAE15-3628-4346-947E-C33FA46AADE6"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:barracuda:email_security_gateway_400_firmware:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "9.4.0.033",
+                                        "matchCriteriaId": "7DFF5AE1-3A87-46E2-AA1A-C017620F86CB"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:barracuda:email_security_gateway_400:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "ACD3DD62-D690-47F9-8416-61AD78B33699"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:barracuda:email_security_gateway_600_firmware:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "9.4.0.033",
+                                        "matchCriteriaId": "00E1A46B-0A9F-491D-B428-D00D99E5A308"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:barracuda:email_security_gateway_600:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "6C507D86-2E68-44A4-A31C-EEF9A6BBEE54"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:barracuda:email_security_gateway_800_firmware:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "9.4.0.033",
+                                        "matchCriteriaId": "04D33745-80E0-464C-BED9-892391E02FAA"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:barracuda:email_security_gateway_800:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "74D999D5-6CE5-49F7-A0C5-0B44704FEE45"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:barracuda:email_security_gateway_900_firmware:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "9.4.0.033",
+                                        "matchCriteriaId": "55EE89A2-1BD8-43B5-9F9F-E31A70F4D899"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:barracuda:email_security_gateway_900:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "FFA6EA4B-B0FF-437B-A48E-F11D0CD5EB2B"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md",
+                        "source": "mandiant-cve@google.com",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://trust.barracuda.com/security/cve-2026-151754",
+                        "source": "mandiant-cve@google.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.022960000",
+                    "percentile": "0.841810000"
+                },
+                "location": {
+                    "lat": -13.56973671913147,
+                    "lng": 136.43026757240295,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-154269",
+                "sourceIdentifier": "mlhess@drupal.org",
+                "published": "2026-12-17T21:18:06.430",
+                "lastModified": "2026-12-18T14:47:27.793",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Incorrect Authorization vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.24, from 11.0.0 to 11.4.15, from 11.5.0 to 11.5.1, from 12.0.0 to 12.0.1."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "mlhess@drupal.org",
+                        "affectedData": [
+                            {
+                                "vendor": "Drupal",
+                                "product": "Drupal core",
+                                "collectionURL": "https://www.drupal.org/project/drupal",
+                                "repo": "https://git.drupalcode.org/project/drupal",
+                                "versions": [
+                                    {
+                                        "version": "0.0.0",
+                                        "lessThan": "10.6.24",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "11.0.0",
+                                        "lessThan": "11.4.15",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "11.5.0",
+                                        "lessThan": "11.5.1",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "12.0.0",
+                                        "lessThan": "12.0.1",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                                "baseScore": 5.3,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "LOW",
+                                "integrityImpact": "NONE",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 1.4
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-17T00:00:00+00:00",
+                                "id": "CVE-2026-154269",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "partial"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-17",
+                "cisaActionDue": "2026-12-20",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "mlhess@drupal.org",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-863"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "10.6.24",
+                                        "matchCriteriaId": "DF9FD7BC-5706-4B6D-BFF9-52E2DEA41C85"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "11.0.0",
+                                        "versionEndExcluding": "11.4.15",
+                                        "matchCriteriaId": "4BC2BAA2-0731-4114-B0FC-AE2EDA30F56E"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "11.5.0",
+                                        "versionEndExcluding": "11.5.1",
+                                        "matchCriteriaId": "EE46677F-49B0-48A0-AC0E-12FF708C1A1B"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
+                                        "versionStartExcluding": "12.0.0",
+                                        "versionEndExcluding": "12.0.1",
+                                        "matchCriteriaId": "9298639C-23F5-4963-86C0-ED39C78C0A82"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://www.drupal.org/sa-core-2026-020",
+                        "source": "mlhess@drupal.org",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory",
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.006040000",
+                    "percentile": "0.505220000"
+                },
+                "location": {
+                    "lat": -13.569723129272461,
+                    "lng": 136.43027758598328,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-133146",
+                "sourceIdentifier": "responsible-disclosure@pingidentity.com",
+                "published": "2026-12-17T16:18:20.400",
+                "lastModified": "2026-12-18T14:47:37.197",
+                "vulnStatus": "Analyzed",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "An improper validation vulnerability\u00a0exists in default, unhardened self-hosted deployments of PingAM (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm. Under these conditions, an attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "affectedData": [
+                            {
+                                "vendor": "Ping Identity",
+                                "product": "PingAM",
+                                "defaultStatus": "unaffected",
+                                "versions": [
+                                    {
+                                        "version": "8.1.0",
+                                        "lessThanOrEqual": "8.1.1",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "8.0.0",
+                                        "lessThanOrEqual": "8.0.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.5.0",
+                                        "lessThanOrEqual": "7.5.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.4.0",
+                                        "lessThanOrEqual": "7.4.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.3.0",
+                                        "lessThanOrEqual": "7.3.3",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.2.0",
+                                        "lessThanOrEqual": "7.2.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.1.0",
+                                        "lessThanOrEqual": "7.1.4",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    },
+                                    {
+                                        "version": "7.0.0",
+                                        "lessThanOrEqual": "7.0.2",
+                                        "versionType": "semver",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "responsible-disclosure@pingidentity.com",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.5,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "PRESENT",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "HIGH",
+                                "subIntegrityImpact": "HIGH",
+                                "subAvailabilityImpact": "LOW",
+                                "exploitMaturity": "ATTACKED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "nvd@nist.gov",
+                            "type": "Primary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 8.1,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "HIGH",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 2.2,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-17T00:00:00+00:00",
+                                "id": "CVE-2026-133146",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "no"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-17",
+                "cisaActionDue": "2026-12-20",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-184"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.0.0",
+                                        "versionEndIncluding": "7.0.2",
+                                        "matchCriteriaId": "EFD30B53-7C40-440A-9AA9-341D5EEDE878"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.1.0",
+                                        "versionEndIncluding": "7.1.4",
+                                        "matchCriteriaId": "B6B8B7AE-88B9-4140-96A5-F9E6179A46BD"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.2.0",
+                                        "versionEndIncluding": "7.2.2",
+                                        "matchCriteriaId": "20BD0306-6FD1-42D4-927D-2C05C099AD9F"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.3.0",
+                                        "versionEndIncluding": "7.3.3",
+                                        "matchCriteriaId": "D2DF9E06-9C23-4F57-B012-9CE100D5A985"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.4.0",
+                                        "versionEndIncluding": "7.4.2",
+                                        "matchCriteriaId": "5E7B452E-6658-41C8-8617-7F94E14F743D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.5.0",
+                                        "versionEndIncluding": "7.5.3",
+                                        "matchCriteriaId": "9B0E23A8-187E-46E0-B268-D419F0F62DD1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "8.0.0",
+                                        "versionEndExcluding": "8.0.2",
+                                        "matchCriteriaId": "B41AE3A7-433E-4119-B56D-E68BF9D613D8"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:8.1.0:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "1DD25CBF-0C08-4524-B433-1E85E7ECCAEA"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:pingidentity:pingam:8.1.1:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "38FB6FB5-72E1-423A-8387-E663D87E2208"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://product-downloads.pingidentity.com/browse/am/all/productId:am",
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "tags": [
+                            "Permissions Required"
+                        ]
+                    },
+                    {
+                        "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments",
+                        "source": "responsible-disclosure@pingidentity.com",
+                        "tags": [
+                            "Permissions Required"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory",
+                            "US Government Resource"
+                        ]
+                    }
+                ],
+                "epss": {
+                    "epss": "0.008500000",
+                    "percentile": "0.600040000"
+                },
+                "location": {
+                    "lat": -13.569716215133667,
+                    "lng": 136.4302840232849,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
                 "id": "CVE-2022-32793",
                 "sourceIdentifier": "product-security@apple.com",
                 "published": "2022-08-24T20:15:08.627",
@@ -353,8 +1143,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.018970000",
-                    "percentile": "0.807240000"
+                    "epss": "0.022470000",
+                    "percentile": "0.838220000"
                 },
                 "location": {
                     "lat": 37.3349,
@@ -642,8 +1432,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.023390000",
-                    "percentile": "0.844620000"
+                    "epss": "0.028000000",
+                    "percentile": "0.872040000"
                 },
                 "location": {
                     "lat": 37.3349,
@@ -906,8 +1696,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.016380000",
-                    "percentile": "0.776140000"
+                    "epss": "0.018490000",
+                    "percentile": "0.802300000"
                 },
                 "location": {
                     "lat": 37.422,
@@ -921,8 +1711,8 @@
                 "id": "CVE-2026-120017",
                 "sourceIdentifier": "cna@sap.com",
                 "published": "2026-11-10T01:17:16.803",
-                "lastModified": "2026-12-17T16:18:15.643",
-                "vulnStatus": "Modified",
+                "lastModified": "2026-12-17T19:46:29.783",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -1179,7 +1969,10 @@
                     },
                     {
                         "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017",
@@ -1190,8 +1983,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.009680000",
-                    "percentile": "0.635570000"
+                    "epss": "0.010800000",
+                    "percentile": "0.668420000"
                 },
                 "location": {
                     "lat": 49.2933,
@@ -1433,12 +2226,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.992080000",
-                    "percentile": "0.999360000"
+                    "epss": "0.994840000",
+                    "percentile": "0.999440000"
                 },
                 "location": {
-                    "lat": 0.714280366897583,
-                    "lng": 30.714284658432007,
+                    "lat": -13.569695711135864,
+                    "lng": 136.43030452728271,
                     "country": "Unknown"
                 }
             }
@@ -1580,12 +2373,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.008100000",
-                    "percentile": "0.586900000"
+                    "epss": "0.104760000",
+                    "percentile": "0.959710000"
                 },
                 "location": {
-                    "lat": 0.7142901420593262,
-                    "lng": 30.714290857315063,
+                    "lat": -13.56969165802002,
+                    "lng": 136.43030858039856,
                     "country": "Unknown"
                 }
             }
@@ -1777,12 +2570,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.012850000",
-                    "percentile": "0.716300000"
+                    "epss": "0.014440000",
+                    "percentile": "0.746710000"
                 },
                 "location": {
-                    "lat": 0.7142961025238037,
-                    "lng": 30.714296340942383,
+                    "lat": -13.569687604904175,
+                    "lng": 136.43031239509583,
                     "country": "Unknown"
                 }
             }
@@ -1974,12 +2767,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.015310000",
-                    "percentile": "0.760980000"
+                    "epss": "0.016300000",
+                    "percentile": "0.775210000"
                 },
                 "location": {
-                    "lat": 0.7143001556396484,
-                    "lng": 30.714300394058228,
+                    "lat": -13.569684028625488,
+                    "lng": 136.4303162097931,
                     "country": "Unknown"
                 }
             }
@@ -2758,12 +3551,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.007880000",
-                    "percentile": "0.579870000"
+                    "epss": "0.008600000",
+                    "percentile": "0.603280000"
                 },
                 "location": {
-                    "lat": 0.7143046855926514,
-                    "lng": 30.71430468559265,
+                    "lat": -13.569680452346802,
+                    "lng": 136.43031978607178,
                     "country": "Unknown"
                 }
             }
@@ -2926,8 +3719,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.246310000",
-                    "percentile": "0.979790000"
+                    "epss": "0.257850000",
+                    "percentile": "0.980610000"
                 },
                 "location": {
                     "lat": 37.3307,
@@ -3200,11 +3993,11 @@
                 ],
                 "epss": {
                     "epss": "0.035070000",
-                    "percentile": "0.897620000"
+                    "percentile": "0.897790000"
                 },
                 "location": {
-                    "lat": 0.7143135070800781,
-                    "lng": 30.714313507080078,
+                    "lat": -13.569673299789429,
+                    "lng": 136.43032693862915,
                     "country": "Unknown"
                 }
             }
@@ -3497,12 +4290,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.988070000",
-                    "percentile": "0.999270000"
+                    "epss": "0.987020000",
+                    "percentile": "0.999250000"
                 },
                 "location": {
-                    "lat": 0.7143187522888184,
-                    "lng": 30.714318990707397,
+                    "lat": -13.569669723510742,
+                    "lng": 136.43033051490784,
                     "country": "Unknown"
                 }
             }
@@ -3750,12 +4543,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.165570000",
-                    "percentile": "0.971520000"
+                    "epss": "0.171430000",
+                    "percentile": "0.972320000"
                 },
                 "location": {
-                    "lat": 0.7143232822418213,
-                    "lng": 30.7143235206604,
+                    "lat": -13.569665908813477,
+                    "lng": 136.43033409118652,
                     "country": "Unknown"
                 }
             }
@@ -3946,12 +4739,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.013650000",
-                    "percentile": "0.732520000"
+                    "epss": "0.016020000",
+                    "percentile": "0.771270000"
                 },
                 "location": {
-                    "lat": 0.7143278121948242,
-                    "lng": 30.714328050613403,
+                    "lat": -13.569661617279053,
+                    "lng": 136.43033862113953,
                     "country": "Unknown"
                 }
             }
@@ -4162,8 +4955,8 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.041150000",
-                    "percentile": "0.912560000"
+                    "epss": "0.044490000",
+                    "percentile": "0.918640000"
                 },
                 "location": {
                     "lat": 33.4484,
@@ -4627,12 +5420,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.019610000",
-                    "percentile": "0.814000000"
+                    "epss": "0.020580000",
+                    "percentile": "0.823230000"
                 },
                 "location": {
-                    "lat": 0.7143361568450928,
-                    "lng": 30.714336156845093,
+                    "lat": -13.56965446472168,
+                    "lng": 136.4303457736969,
                     "country": "Unknown"
                 }
             }
@@ -4854,1741 +5647,67 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.186240000",
-                    "percentile": "0.973970000"
+                    "epss": "0.199900000",
+                    "percentile": "0.975630000"
                 },
                 "location": {
-                    "lat": 0.7143411636352539,
-                    "lng": 30.714341163635254,
+                    "lat": -13.569651126861572,
+                    "lng": 136.43034887313843,
                     "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2023-45648",
-                "sourceIdentifier": "security@apache.org",
-                "published": "2023-10-10T19:15:09.690",
-                "lastModified": "2026-12-17T15:21:07.650",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Improper Input Validation vulnerability in Apache Tomcat.Tomcat\u00a0from 11.0.0-M1 through 11.0.0-M11, from 10.1.0-M1 through 10.1.13, from 9.0.0-M1 through 9.0.81 and from 8.5.0 through 8.5.93 did not correctly parse HTTP trailer headers. A specially \ncrafted, invalid trailer header could cause Tomcat to treat a single \nrequest as multiple requests leading to the possibility of request \nsmuggling when behind a reverse proxy.\n\nOlder, EOL versions may also be affected.\n\n\nUsers are recommended to upgrade to version 11.0.0-M12 onwards, 10.1.14 onwards, 9.0.81 onwards or 8.5.94 onwards, which fix the issue."
-                    },
-                    {
-                        "lang": "es",
-                        "value": "Vulnerabilidad de validaci\u00f3n de entrada incorrecta en Apache Tomcat.Tomcat desde 11.0.0-M1 hasta 11.0.0-M11, desde 10.1.0-M1 hasta 10.1.13, desde 9.0.0-M1 hasta 9.0.81 y desde 8.5.0 hasta 8.5 .93 no analizaron correctamente los encabezados de las colas HTTP. Un encabezado de avance no v\u00e1lido y especialmente manipulado podr\u00eda hacer que Tomcat trate una sola solicitud como solicitudes m\u00faltiples, lo que genera la posibilidad de contrabando de solicitudes cuando est\u00e1 detr\u00e1s de un proxy inverso. Se recomienda a los usuarios actualizar a la versi\u00f3n 11.0.0-M12 en adelante, 10.1.14 en adelante, 9.0.81 en adelante o 8.5.94 en adelante, que solucionan el problema."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "security@apache.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Apache Software Foundation",
-                                "product": "Apache Tomcat",
-                                "defaultStatus": "unaffected",
-                                "versions": [
-                                    {
-                                        "version": "11.0.0-M1",
-                                        "lessThanOrEqual": "11.0.0-M11",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "10.1.0-M1",
-                                        "lessThanOrEqual": "10.1.13",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "9.0.0-M1",
-                                        "lessThanOrEqual": "9.0.81",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "8.5.0",
-                                        "lessThanOrEqual": "8.5.93",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "3",
-                                        "lessThan": "8.5.0",
-                                        "versionType": "semver",
-                                        "status": "unknown"
-                                    },
-                                    {
-                                        "version": "10.0.0-M1",
-                                        "lessThanOrEqual": "10.0.27",
-                                        "versionType": "semver",
-                                        "status": "unknown"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-                                "baseScore": 5.3,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "NONE",
-                                "integrityImpact": "LOW",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 1.4
-                        },
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-                                "baseScore": 5.3,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "NONE",
-                                "integrityImpact": "LOW",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 1.4
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-16T00:00:00+00:00",
-                                "id": "CVE-2023-45648",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-16",
-                "cisaActionDue": "2026-12-19",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Apache Tomcat Improper Input Validation Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "security@apache.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-20"
-                            }
-                        ]
-                    },
-                    {
-                        "source": "nvd@nist.gov",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "NVD-CWE-Other"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:netapp:brocade_san_navigator:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "25FA7A4D-B0E2-423E-8146-E221AE2D6120"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:netapp:ontap_tools:-:*:*:*:*:vmware_vsphere:*:*",
-                                        "matchCriteriaId": "CBCC384C-5DF0-41AB-B17B-6E9B6CAE8065"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:netapp:bootstrap_os:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "95BA156C-C977-4F0C-8DFB-3FAE9CC8C02D"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "8.5.0",
-                                        "versionEndExcluding": "8.5.94",
-                                        "matchCriteriaId": "FE1F7111-22BD-489A-B2C9-E67E0D601824"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "9.0.1",
-                                        "versionEndExcluding": "9.0.81",
-                                        "matchCriteriaId": "37FCE624-DD65-4AC5-A602-BB66E0E54CFC"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "10.1.1",
-                                        "versionEndExcluding": "10.1.14",
-                                        "matchCriteriaId": "0995DE67-7E3B-4CFE-AB96-E2243F994755"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone1:*:*:*:*:*:*",
-                                        "matchCriteriaId": "9D0689FE-4BC0-4F53-8C79-34B21F9B86C2"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone10:*:*:*:*:*:*",
-                                        "matchCriteriaId": "89B129B2-FB6F-4EF9-BF12-E589A87996CF"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone11:*:*:*:*:*:*",
-                                        "matchCriteriaId": "8B6787B6-54A8-475E-BA1C-AB99334B2535"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone12:*:*:*:*:*:*",
-                                        "matchCriteriaId": "EABB6FBC-7486-44D5-A6AD-FFF1D3F677E1"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone13:*:*:*:*:*:*",
-                                        "matchCriteriaId": "E10C03BC-EE6B-45B2-83AE-9E8DFB58D7DB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone14:*:*:*:*:*:*",
-                                        "matchCriteriaId": "8A6DA0BE-908C-4DA8-A191-A0113235E99A"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone15:*:*:*:*:*:*",
-                                        "matchCriteriaId": "39029C72-28B4-46A4-BFF5-EC822CFB2A4C"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone16:*:*:*:*:*:*",
-                                        "matchCriteriaId": "1A2E05A3-014F-4C4D-81E5-88E725FBD6AD"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone17:*:*:*:*:*:*",
-                                        "matchCriteriaId": "166C533C-0833-41D5-99B6-17A4FAB3CAF0"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone18:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D3768C60-21FA-4B92-B98C-C3A2602D1BC4"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone19:*:*:*:*:*:*",
-                                        "matchCriteriaId": "DDD510FA-A2E4-4BAF-A0DE-F4E5777E9325"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone2:*:*:*:*:*:*",
-                                        "matchCriteriaId": "9F542E12-6BA8-4504-A494-DA83E7E19BD5"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone20:*:*:*:*:*:*",
-                                        "matchCriteriaId": "C2409CC7-6A85-4A66-A457-0D62B9895DC1"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone21:*:*:*:*:*:*",
-                                        "matchCriteriaId": "B392A7E5-4455-4B1C-8FAC-AE6DDC70689E"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone22:*:*:*:*:*:*",
-                                        "matchCriteriaId": "EF411DDA-2601-449A-9046-D250419A0E1A"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone23:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D7D8F2F4-AFE2-47EA-A3FD-79B54324DE02"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone24:*:*:*:*:*:*",
-                                        "matchCriteriaId": "1B4FBF97-DE16-4E5E-BE19-471E01818D40"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone25:*:*:*:*:*:*",
-                                        "matchCriteriaId": "3B266B1E-24B5-47EE-A421-E0E3CC0C7471"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone26:*:*:*:*:*:*",
-                                        "matchCriteriaId": "29614C3A-6FB3-41C7-B56E-9CC3F45B04F0"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone27:*:*:*:*:*:*",
-                                        "matchCriteriaId": "C6AB156C-8FF6-4727-AF75-590D0DCB3F9D"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone3:*:*:*:*:*:*",
-                                        "matchCriteriaId": "C0C5F004-F7D8-45DB-B173-351C50B0EC16"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone4:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D1902D2E-1896-4D3D-9E1C-3A675255072C"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone5:*:*:*:*:*:*",
-                                        "matchCriteriaId": "49AAF4DF-F61D-47A8-8788-A21E317A145D"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone6:*:*:*:*:*:*",
-                                        "matchCriteriaId": "454211D0-60A2-4661-AECA-4C0121413FEB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone7:*:*:*:*:*:*",
-                                        "matchCriteriaId": "0686F977-889F-4960-8E0B-7784B73A7F2D"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone8:*:*:*:*:*:*",
-                                        "matchCriteriaId": "558703AE-DB5E-4DFF-B497-C36694DD7B24"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:9.0.0:milestone9:*:*:*:*:*:*",
-                                        "matchCriteriaId": "ED6273F2-1165-47A4-8DD7-9E9B2472941B"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone1:*:*:*:*:*:*",
-                                        "matchCriteriaId": "6D402B5D-5901-43EB-8E6A-ECBD512CE367"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone10:*:*:*:*:*:*",
-                                        "matchCriteriaId": "33C71AE1-B38E-4783-BAC2-3CDA7B4D9EBA"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone11:*:*:*:*:*:*",
-                                        "matchCriteriaId": "F6BD4180-D3E8-42AB-96B1-3869ECF47F6C"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone12:*:*:*:*:*:*",
-                                        "matchCriteriaId": "64668CCF-DBC9-442D-9E0F-FD40E1D0DDB7"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone13:*:*:*:*:*:*",
-                                        "matchCriteriaId": "FC64BB57-4912-481E-AE8D-C8FCD36142BB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone14:*:*:*:*:*:*",
-                                        "matchCriteriaId": "49B43BFD-6B6C-4E6D-A9D8-308709DDFB44"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone15:*:*:*:*:*:*",
-                                        "matchCriteriaId": "919C16BD-79A7-4597-8D23-2CBDED2EF615"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone16:*:*:*:*:*:*",
-                                        "matchCriteriaId": "81B27C03-D626-42EC-AE4E-1E66624908E3"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone17:*:*:*:*:*:*",
-                                        "matchCriteriaId": "BD81405D-81A5-4683-A355-B39C912DAD2D"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone18:*:*:*:*:*:*",
-                                        "matchCriteriaId": "2DCE3576-86BC-4BB8-A5FB-1274744DFD7F"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone19:*:*:*:*:*:*",
-                                        "matchCriteriaId": "5571F54A-2EAC-41B6-BDA9-7D33CFE97F70"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone2:*:*:*:*:*:*",
-                                        "matchCriteriaId": "9846609D-51FC-4CDD-97B3-8C6E07108F14"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone20:*:*:*:*:*:*",
-                                        "matchCriteriaId": "ED30E850-C475-4133-BDE3-74CB3768D787"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone3:*:*:*:*:*:*",
-                                        "matchCriteriaId": "2E321FB4-0B0C-497A-BB75-909D888C93CB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone4:*:*:*:*:*:*",
-                                        "matchCriteriaId": "3B0CAE57-AF7A-40E6-9519-F5C9F422C1BE"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone5:*:*:*:*:*:*",
-                                        "matchCriteriaId": "7CB9D150-EED6-4AE9-BCBE-48932E50035E"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone6:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D334103F-F64E-4869-BCC8-670A5AFCC76C"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone7:*:*:*:*:*:*",
-                                        "matchCriteriaId": "941FCF7B-FFB6-4967-95C7-BB3D32C73DAF"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone8:*:*:*:*:*:*",
-                                        "matchCriteriaId": "CE1A9030-B397-4BA6-8E13-DA1503872DDB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:10.1.0:milestone9:*:*:*:*:*:*",
-                                        "matchCriteriaId": "6284B74A-1051-40A7-9D74-380FEEEC3F88"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone1:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D1AA7FF6-E8E7-4BF6-983E-0A99B0183008"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone10:*:*:*:*:*:*",
-                                        "matchCriteriaId": "57088BDD-A136-45EF-A8A1-2EBF79CEC2CE"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone11:*:*:*:*:*:*",
-                                        "matchCriteriaId": "B32D1D7A-A04F-444E-8F45-BB9A9E4B0199"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone2:*:*:*:*:*:*",
-                                        "matchCriteriaId": "2AAD52CE-94F5-4F98-A027-9A7E68818CB6"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone3:*:*:*:*:*:*",
-                                        "matchCriteriaId": "F1F981F5-035A-4EDD-8A9F-481EE8BC7FF7"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone4:*:*:*:*:*:*",
-                                        "matchCriteriaId": "03A171AF-2EC8-4422-912C-547CDB58CAAA"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone5:*:*:*:*:*:*",
-                                        "matchCriteriaId": "538E68C4-0BA4-495F-AEF8-4EF6EE7963CF"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone6:*:*:*:*:*:*",
-                                        "matchCriteriaId": "49350A6E-5E1D-45B2-A874-3B8601B3ADCC"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone7:*:*:*:*:*:*",
-                                        "matchCriteriaId": "5F50942F-DF54-46C0-8371-9A476DD3EEA3"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone8:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D12C2C95-B79F-4AA4-8CE3-99A3EE7991AB"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:apache:tomcat:11.0.0:milestone9:*:*:*:*:*:*",
-                                        "matchCriteriaId": "98792138-DD56-42DF-9612-3BDC65EEC117"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "07B237A9-69A3-4A9C-9DA0-4E06BD37AE73"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "FA6FEEC2-9F11-4643-8827-749718254FED"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "46D69DCC-AE4D-4EA5-861C-D60951444C6C"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://lists.apache.org/thread/2pv8yz1pyp088tsxfb7ogltk9msk0jdp",
-                        "source": "security@apache.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "http://www.openwall.com/lists/oss-security/2023/10/10/10",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Mailing List",
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://lists.apache.org/thread/2pv8yz1pyp088tsxfb7ogltk9msk0jdp",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Mailing List",
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://security.netapp.com/advisory/ntap-20231103-0007/",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.debian.org/security/2023/dsa-5521",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.debian.org/security/2023/dsa-5522",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-45648",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.251930000",
-                    "percentile": "0.980230000"
-                },
-                "location": {
-                    "lat": 0.7143449783325195,
-                    "lng": 30.71434497833252,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2022-0342",
-                "sourceIdentifier": "security@zyxel.com.tw",
-                "published": "2022-03-28T13:15:07.747",
-                "lastModified": "2026-12-17T15:21:05.707",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "An authentication bypass vulnerability in the CGI program of Zyxel USG/ZyWALL series firmware versions 4.20 through 4.70, USG FLEX series firmware versions 4.50 through 5.20, ATP series firmware versions 4.32 through 5.20, VPN series firmware versions 4.30 through 5.20, and NSG series firmware versions V1.20 through V1.33 Patch 4, which could allow an attacker to bypass the web authentication and obtain administrative access of the device."
-                    },
-                    {
-                        "lang": "es",
-                        "value": "Una vulnerabilidad de omisi\u00f3n de autenticaci\u00f3n en el programa CGI de USG/ZyWALL de Zyxel versiones de firmware de las series  4.20 a 4.70, las versiones de firmware de la serie USG FLEX 4.50 a 5.20, las versiones de firmware de la serie ATP 4.32 a 5.20, las versiones de firmware de la serie VPN 4.30 a 5.20 y las versiones de firmware de la serie NSG V1.20 a V1.33 Parche 4, que podr\u00eda permitir a un atacante omitir la autenticaci\u00f3n web y obtener acceso administrativo al dispositivo"
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "security@zyxel.com.tw",
-                        "affectedData": [
-                            {
-                                "vendor": "Zyxel",
-                                "product": "USG/ZyWALL series firmware",
-                                "versions": [
-                                    {
-                                        "version": "4.20 through 4.70",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Zyxel",
-                                "product": "USG FLEX series firmware",
-                                "versions": [
-                                    {
-                                        "version": "4.50 through 5.20",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Zyxel",
-                                "product": "ATP series firmware",
-                                "versions": [
-                                    {
-                                        "version": "4.32 through 5.20",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Zyxel",
-                                "product": "VPN series firmware",
-                                "versions": [
-                                    {
-                                        "version": "4.30 through 5.20",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Zyxel",
-                                "product": "NSG series firmware",
-                                "versions": [
-                                    {
-                                        "version": "1.20 through 1.33 Patch 4",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "security@zyxel.com.tw",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        },
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "cvssMetricV2": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "2.0",
-                                "vectorString": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
-                                "baseScore": 7.5,
-                                "accessVector": "NETWORK",
-                                "accessComplexity": "LOW",
-                                "authentication": "NONE",
-                                "confidentialityImpact": "PARTIAL",
-                                "integrityImpact": "PARTIAL",
-                                "availabilityImpact": "PARTIAL"
-                            },
-                            "baseSeverity": "HIGH",
-                            "exploitabilityScore": 10.0,
-                            "impactScore": 6.4,
-                            "acInsufInfo": false,
-                            "obtainAllPrivilege": false,
-                            "obtainUserPrivilege": false,
-                            "obtainOtherPrivilege": false,
-                            "userInteractionRequired": false
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-16T00:00:00+00:00",
-                                "id": "CVE-2022-0342",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-16",
-                "cisaActionDue": "2026-12-19",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "security@zyxel.com.tw",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-287"
-                            }
-                        ]
-                    },
-                    {
-                        "source": "nvd@nist.gov",
-                        "type": "Primary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-287"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg40_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "446021BD-AEA3-47E8-BF5D-6C649012E84D"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg40:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "5CCD2777-CC85-4BAA-B16B-19C2DB8DB742"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg40w_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "B57804DF-D913-4300-8744-81DB99621240"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg40w:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "0906F3FA-793B-421D-B957-7E9C18C1AEC0"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg60_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "D9ED6C58-3BF5-424F-AFB1-F6955F3488BB"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg60:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "26900300-1325-4C8A-BC3B-A10233B2462A"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg60w_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "4FB78B59-C4C7-4595-9221-DDC0DCE09BB0"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg60w:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "A5A7555E-BC29-460C-A701-7DCDEAFE67F3"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:zywall_110_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "77FEF751-62FE-4F1B-A84C-30967A605EF5"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:zywall_110:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "145E41D9-E376-4B8E-A34F-F2C7ECFD649D"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:zywall_310_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "E46647BB-F930-4648-A25D-C18D71D7A434"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:zywall_310:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "B40C703E-C7C0-4B49-A336-83853D3E8C31"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:zywall_1100_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.20",
-                                        "versionEndExcluding": "4.71",
-                                        "matchCriteriaId": "E2755DDA-287F-4C79-B663-C5DA9DBC5052"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:zywall_1100:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "BCE32A1C-A730-4893-BCB9-F753F8E65440"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg_flex_100_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.50",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "293C6F8B-51F7-44A5-ACAD-10586C9EB610"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg_flex_100:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "2B30A4C0-9928-46AD-9210-C25656FB43FB"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg_flex_200_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.50",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "B4F8A08F-8531-444E-BE70-6C0096BE8CAC"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg_flex_200:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "F93B6A06-2951-46D2-A7E1-103D7318D612"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg_flex_500_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.50",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "8553EF99-5F25-4F96-840C-1D5146C9CAF9"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg_flex_500:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "92C697A5-D1D3-4FF0-9C43-D27B18181958"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg_flex_100w_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.50",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "05959C9F-4209-4B0B-81DD-6C98BFC43F7B"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg_flex_100w:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D74ABA7E-AA78-4A13-A64E-C44021591B42"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:usg_flex_700_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.50",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "2C2F72A1-7D2D-4BC3-8440-937435507F5C"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:usg_flex_700:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "9D1396E3-731B-4D05-A3F8-F3ABB80D5C29"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp100_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "724173AB-0DA0-4EFE-A011-FAEF14A95D2A"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp100:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "7F7654A1-3806-41C7-82D4-46B0CD7EE53B"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp100w_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "A589B630-B42D-4BD5-BBBD-E71C8B5456B8"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp100w:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "47398FD0-6C5E-4625-9EFD-DE08C9AB7DB2"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp200_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "14B0DB32-9453-47D8-8024-E6C8505DB617"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp200:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D68A36FF-8CAF-401C-9F18-94F3A2405CF4"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp500_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "D5E79634-60EC-4548-B8BC-61E5560CBE75"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp500:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "2818E8AC-FFEE-4DF9-BF3F-C75166C0E851"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp700_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "BACE4393-DE77-4CE1-A453-B155A3CF9A7C"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp700:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "0B41F437-855B-4490-8011-DF59887BE6D5"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:atp800_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.32",
-                                        "versionEndIncluding": "5.20",
-                                        "matchCriteriaId": "1D3DC512-0DE4-42DB-AD0C-240AB1B901B1"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:atp800:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "66B99746-0589-46E6-9CBD-F38619AD97DC"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:vpn50_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.30",
-                                        "versionEndExcluding": "5.21",
-                                        "matchCriteriaId": "62B6CADB-1FB0-4442-A116-055636AB6ECA"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:vpn50:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "9E3AC823-0ECA-42D8-8312-2FBE5914E4C0"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:vpn100_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.30",
-                                        "versionEndExcluding": "5.21",
-                                        "matchCriteriaId": "D1265B3B-7C70-46C0-8E0C-1C05C7EF99EE"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:vpn100:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "81D90A7B-174F-40A1-8AF4-08B15B7BAC40"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:vpn300_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.30",
-                                        "versionEndExcluding": "5.21",
-                                        "matchCriteriaId": "B770A62D-3B2C-4B91-BB8E-4F36D3F20C9C"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:vpn300:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "3C45C303-1A95-4245-B242-3AB9B9106CD4"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:vpn1000_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "4.30",
-                                        "versionEndExcluding": "5.21",
-                                        "matchCriteriaId": "0C509426-81BE-46AB-B083-DEA0DC762C85"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:vpn1000:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "EECD311A-4E96-4576-AADF-47291EDE3559"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "operator": "AND",
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:nsg300_firmware:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "1.20",
-                                        "versionEndExcluding": "1.33",
-                                        "matchCriteriaId": "40E88F87-44B1-4104-A8EB-3BC4A0BA3A45"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:nsg300_firmware:1.33:-:*:*:*:*:*:*",
-                                        "matchCriteriaId": "D43F6C03-E7EE-43B9-81B7-2B298134A591"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:zyxel:nsg300_firmware:1.33:p4:*:*:*:*:*:*",
-                                        "matchCriteriaId": "97697676-94E6-4A6A-B9FB-07D8DD48BA06"
-                                    }
-                                ]
-                            },
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": false,
-                                        "criteria": "cpe:2.3:h:zyxel:nsg300:-:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "58B0886D-9AF4-453F-96DB-7ABAA5EE3B78"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml",
-                        "source": "security@zyxel.com.tw",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-0342",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.999310000",
-                    "percentile": "0.999700000"
-                },
-                "location": {
-                    "lat": 0.7143487930297852,
-                    "lng": 30.714349031448364,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-142383",
-                "sourceIdentifier": "psirt@fortinet.com",
-                "published": "2026-12-09T22:17:45.913",
-                "lastModified": "2026-12-17T15:23:22.987",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiWeb 8.0.2 through 8.0.5, FortiWeb 7.6.5 through 7.6.9, FortiWeb 7.4.10 through 7.4.13, FortiWeb 7.2.12 may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "psirt@fortinet.com",
-                        "affectedData": [
-                            {
-                                "vendor": "Fortinet",
-                                "product": "FortiWeb",
-                                "defaultStatus": "unaffected",
-                                "cpes": [
-                                    "cpe:2.3:a:fortinet:fortiweb:8.0.2:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:8.0.3:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:8.0.4:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:8.0.5:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.6.5:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.6.6:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.6.7:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.6.8:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.6.9:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.4.10:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.4.11:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.4.12:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.4.13:*:*:*:*:*:*:*",
-                                    "cpe:2.3:a:fortinet:fortiweb:7.2.12:*:*:*:*:*:*:*"
-                                ],
-                                "versions": [
-                                    {
-                                        "version": "8.0.2",
-                                        "lessThanOrEqual": "8.0.5",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.6.5",
-                                        "lessThanOrEqual": "7.6.9",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.4.10",
-                                        "lessThanOrEqual": "7.4.13",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.2.12",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "psirt@fortinet.com",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-10T00:00:00+00:00",
-                                "id": "CVE-2026-142383",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-16",
-                "cisaActionDue": "2026-12-19",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Fortinet FortiWeb Path Traversal Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "psirt@fortinet.com",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-22"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:fortinet:fortiweb:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.4.10",
-                                        "versionEndExcluding": "7.4.14",
-                                        "matchCriteriaId": "76259C1E-E793-4D3A-A03E-FDC88639B526"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:fortinet:fortiweb:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.6.5",
-                                        "versionEndExcluding": "7.6.10",
-                                        "matchCriteriaId": "C9B214FA-41FA-4E90-B801-9A8562379DD5"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:fortinet:fortiweb:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "8.0.2",
-                                        "versionEndExcluding": "8.0.6",
-                                        "matchCriteriaId": "4B91C415-B410-48E8-A052-CDD5B0C2B495"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:fortinet:fortiweb:7.2.12:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "AE370150-ABF1-4386-B28F-ACADE30CD135"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://fortiguard.fortinet.com/psirt/#7607",
-                        "source": "psirt@fortinet.com",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.047950000",
-                    "percentile": "0.923470000"
-                },
-                "location": {
-                    "lat": 37.3752,
-                    "lng": -122.0297,
-                    "country": "USA"
                 }
             }
         }
     ],
     "cisa_kev": [
+        {
+            "cveID": "CVE-2026-151754",
+            "vendorProject": "Barracuda Networks",
+            "product": "Email Security Gateway (ESG)",
+            "vulnerabilityName": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+            "dateAdded": "2026-12-17",
+            "shortDescription": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-20",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://trust.barracuda.com/security/cve-2026-151754 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+            "cwes": [
+                "CWE-78",
+                "CWE-306"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-154269",
+            "vendorProject": "Drupal",
+            "product": "Core",
+            "vulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
+            "dateAdded": "2026-12-17",
+            "shortDescription": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-20",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "No",
+            "notes": "This vulnerability affects an open-source component, third-party library, protocol, or proprietary implementation that could be used by different products. For more information, please see: ; https://www.drupal.org/sa-core-2026-020 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+            "cwes": [
+                "CWE-862"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-133146",
+            "vendorProject": "Ping Identity",
+            "product": "PingAM",
+            "vulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+            "dateAdded": "2026-12-17",
+            "shortDescription": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-20",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments ; https://product-downloads.pingidentity.com/browse/am/all/productId:am ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+            "cwes": [
+                "CWE-184"
+            ]
+        },
         {
             "cveID": "CVE-2022-32793",
             "vendorProject": "Apple",
@@ -35980,7 +35099,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-17T17:27:43.567255",
+    "last_updated": "2026-12-18T17:05:25.086645",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
