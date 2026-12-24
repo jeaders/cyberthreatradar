@@ -5,8 +5,8 @@
                 "id": "CVE-2026-156442",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-12-21T15:38:27.427",
-                "lastModified": "2026-12-22T05:20:07.747",
-                "vulnStatus": "Awaiting Analysis",
+                "lastModified": "2026-12-24T05:19:00.493",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -58,6 +58,26 @@
                             },
                             "exploitabilityScore": 1.3,
                             "impactScore": 5.8
+                        },
+                        {
+                            "source": "nvd@nist.gov",
+                            "type": "Primary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+                                "baseScore": 8.1,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "LOW",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 2.8,
+                            "impactScore": 5.2
                         }
                     ],
                     "ssvcV203": [
@@ -68,7 +88,7 @@
                                 "id": "CVE-2026-156442",
                                 "options": [
                                     {
-                                        "exploitation": "none"
+                                        "exploitation": "active"
                                     },
                                     {
                                         "automatable": "no"
@@ -83,6 +103,10 @@
                         }
                     ]
                 },
+                "cisaExploitAdd": "2026-12-23",
+                "cisaActionDue": "2026-12-26",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
                 "weaknesses": [
                     {
                         "source": "cve@mitre.org",
@@ -95,23 +119,55 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:quantum:catdv_server:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "10.8.1",
+                                        "matchCriteriaId": "3D7D319B-99CC-4DA6-8A36-150F418C3ACC"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/",
-                        "source": "cve@mitre.org"
+                        "source": "cve@mitre.org",
+                        "tags": [
+                            "Patch",
+                            "Product"
+                        ]
                     },
                     {
                         "url": "https://www.quantum.com/en/service-support/security-bulletins/",
-                        "source": "cve@mitre.org"
+                        "source": "cve@mitre.org",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156442",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.004570000",
-                    "percentile": "0.412590000"
+                    "epss": "0.008680000",
+                    "percentile": "0.607340000"
                 },
                 "location": {
-                    "lat": -22.612409830093384,
-                    "lng": -172.61240482330322,
+                    "lat": -2.191526174545288,
+                    "lng": 27.80847930908203,
                     "country": "Unknown"
                 }
             }
@@ -121,8 +177,8 @@
                 "id": "CVE-2026-156441",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-12-21T15:38:26.247",
-                "lastModified": "2026-12-22T05:20:07.533",
-                "vulnStatus": "Awaiting Analysis",
+                "lastModified": "2026-12-24T05:19:00.290",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -184,7 +240,7 @@
                                 "id": "CVE-2026-156441",
                                 "options": [
                                     {
-                                        "exploitation": "none"
+                                        "exploitation": "active"
                                     },
                                     {
                                         "automatable": "yes"
@@ -199,6 +255,10 @@
                         }
                     ]
                 },
+                "cisaExploitAdd": "2026-12-23",
+                "cisaActionDue": "2026-12-26",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
                 "weaknesses": [
                     {
                         "source": "cve@mitre.org",
@@ -211,23 +271,55 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:quantum:catdv_server:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "10.8.1",
+                                        "matchCriteriaId": "3D7D319B-99CC-4DA6-8A36-150F418C3ACC"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/",
-                        "source": "cve@mitre.org"
+                        "source": "cve@mitre.org",
+                        "tags": [
+                            "Patch",
+                            "Product"
+                        ]
                     },
                     {
                         "url": "https://www.quantum.com/en/service-support/security-bulletins/",
-                        "source": "cve@mitre.org"
+                        "source": "cve@mitre.org",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.008170000",
-                    "percentile": "0.590960000"
+                    "epss": "0.014040000",
+                    "percentile": "0.741830000"
                 },
                 "location": {
-                    "lat": -22.612398624420166,
-                    "lng": -172.61239790916443,
+                    "lat": -2.191498041152954,
+                    "lng": 27.80850315093994,
                     "country": "Unknown"
                 }
             }
@@ -237,8 +329,8 @@
                 "id": "CVE-2026-125615",
                 "sourceIdentifier": "vultures@jpcert.or.jp",
                 "published": "2026-12-01T08:17:13.447",
-                "lastModified": "2026-12-09T09:18:11.550",
-                "vulnStatus": "Deferred",
+                "lastModified": "2026-12-24T05:18:56.207",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -425,11 +517,11 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-12-07T17:49:29.468468Z",
+                                "timestamp": "2026-12-23T00:00:00+00:00",
                                 "id": "CVE-2026-125615",
                                 "options": [
                                     {
-                                        "exploitation": "none"
+                                        "exploitation": "active"
                                     },
                                     {
                                         "automatable": "yes"
@@ -444,6 +536,10 @@
                         }
                     ]
                 },
+                "cisaExploitAdd": "2026-12-23",
+                "cisaActionDue": "2026-12-26",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Six Apart Movable Type OS Command Injection Vulnerability",
                 "weaknesses": [
                     {
                         "source": "vultures@jpcert.or.jp",
@@ -456,39 +552,189 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionEndExcluding": "2.20",
+                                        "matchCriteriaId": "E7121259-E109-4071-A55C-567F6C0852A5"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionEndExcluding": "2.20",
+                                        "matchCriteriaId": "28F267BE-4023-4E6F-97A4-3FE6520AE161"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionEndExcluding": "8.8.8",
+                                        "matchCriteriaId": "BC6671BE-BB85-474B-BA9B-71C578F542E1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionEndExcluding": "8.8.8",
+                                        "matchCriteriaId": "E0C08871-E681-4E23-B8E0-5BACABA989B1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.12",
+                                        "matchCriteriaId": "315E4111-7B13-4A4B-89C8-BB885016D6E0"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.12",
+                                        "matchCriteriaId": "F06EC216-6242-4A9E-B9DF-F40D5F297D09"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.12",
+                                        "matchCriteriaId": "E4D5031A-76CF-46B0-9BF3-5327DFA84888"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.12",
+                                        "matchCriteriaId": "8732E56A-969A-4F14-A3B6-7A8FE24541FA"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.2",
+                                        "matchCriteriaId": "8C1EB6F3-2974-4CA1-92D5-6DFBF6D8ADE2"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.2",
+                                        "matchCriteriaId": "4A9B4C61-B3B1-4BED-889A-98E14D87957D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.2",
+                                        "matchCriteriaId": "BF60D5DC-6D18-4CFC-A5FB-E69D1AC87E7D"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.2",
+                                        "matchCriteriaId": "60FDA550-23D5-4D9B-A475-A50675818715"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:alfasado:powercms:*:*:*:*:*:*:*:*",
+                                        "versionEndExcluding": "5.44",
+                                        "matchCriteriaId": "3B980D69-E3A6-45A0-81C6-8C047A5D0F97"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:alfasado:powercms:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "6.0",
+                                        "versionEndExcluding": "6.84",
+                                        "matchCriteriaId": "87EF81F1-2D5B-402A-BCEC-21BF1F537E04"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:alfasado:powercms:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "7.00",
+                                        "versionEndExcluding": "7.2",
+                                        "matchCriteriaId": "F423707E-6093-4285-B980-7C758705335F"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://jvn.jp/en/jp/JVN47533099/",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     },
                     {
                         "url": "https://jvn.jp/en/jp/JVN73624238/",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     },
                     {
                         "url": "https://movabletype.org/news/2026/12/mt-932-released.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Mitigation",
+                            "Vendor Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.powercms.jp/news/cve-2026-125615.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Mitigation",
+                            "Vendor Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.powercms.jp/news/release-fix-202612.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Release Notes"
+                        ]
                     },
                     {
                         "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Release Notes",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.264130000",
-                    "percentile": "0.981090000"
+                    "epss": "0.746340000",
+                    "percentile": "0.995180000"
                 },
                 "location": {
-                    "lat": -22.61239457130432,
-                    "lng": -172.61239433288574,
+                    "lat": -2.1914913654327393,
+                    "lng": 27.80850887298584,
                     "country": "Unknown"
                 }
             }
@@ -498,8 +744,8 @@
                 "id": "CVE-2026-144980",
                 "sourceIdentifier": "vultures@jpcert.or.jp",
                 "published": "2026-12-23T06:18:08.963",
-                "lastModified": "2026-12-23T18:19:17.030",
-                "vulnStatus": "Deferred",
+                "lastModified": "2026-12-24T05:18:59.607",
+                "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
                     {
@@ -661,11 +907,11 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-12-23T17:10:27.549120Z",
+                                "timestamp": "2026-12-22T00:00:00+00:00",
                                 "id": "CVE-2026-144980",
                                 "options": [
                                     {
-                                        "exploitation": "none"
+                                        "exploitation": "active"
                                     },
                                     {
                                         "automatable": "yes"
@@ -680,6 +926,10 @@
                         }
                     ]
                 },
+                "cisaExploitAdd": "2026-12-23",
+                "cisaActionDue": "2026-12-26",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Six Apart Movable Type Observable Discrepancy Vulnerability",
                 "weaknesses": [
                     {
                         "source": "vultures@jpcert.or.jp",
@@ -692,27 +942,137 @@
                         ]
                     }
                 ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionEndExcluding": "2.21",
+                                        "matchCriteriaId": "C3FA16B0-1486-4667-BA11-DB03BC5498D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionEndExcluding": "2.21",
+                                        "matchCriteriaId": "7F886EE7-4723-420F-9E23-02C25060F4B6"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionEndExcluding": "8.8.9",
+                                        "matchCriteriaId": "3A6B9F03-F666-4745-9C80-E5909DFE4762"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionEndExcluding": "8.8.9",
+                                        "matchCriteriaId": "F9F9A7B8-698A-44DE-8A91-45EA97DA2BDF"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "7199B240-5604-4DDA-AE57-30B4862FEAE9"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "9697C103-BC3B-4E87-9C18-7914BE433A16"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "7A0B4134-F5E0-4579-8BAC-BE943EE6AC3F"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "5C69FBC1-FB6E-4B50-8238-C6F83519A1BC"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "CA8D3108-A0F3-4AA3-BF48-BE63C8499605"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "E294AA84-6D25-4FFA-9FC0-39DA8E262BFB"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "A15F8897-EAFF-4806-B648-BE796F1E6238"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "9B085F41-DD83-403A-A658-034B484CC347"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 "references": [
                     {
                         "url": "https://jvn.jp/en/jp/JVN87281170/",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
                     },
                     {
                         "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Mitigation",
+                            "Vendor Advisory"
+                        ]
                     },
                     {
                         "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
-                        "source": "vultures@jpcert.or.jp"
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Release Notes",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144980",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                        "tags": [
+                            "US Government Resource"
+                        ]
                     }
                 ],
                 "epss": {
-                    "epss": "0.007590000",
-                    "percentile": "0.571900000"
+                    "epss": "0.011720000",
+                    "percentile": "0.692790000"
                 },
                 "location": {
-                    "lat": -22.61239194869995,
-                    "lng": -172.61239171028137,
+                    "lat": -2.1914854049682617,
+                    "lng": 27.80851459503174,
                     "country": "Unknown"
                 }
             }
@@ -2523,11 +2883,11 @@
                 ],
                 "epss": {
                     "epss": "0.028360000",
-                    "percentile": "0.874430000"
+                    "percentile": "0.874550000"
                 },
                 "location": {
-                    "lat": -22.612385272979736,
-                    "lng": -172.61238503456116,
+                    "lat": -2.191481113433838,
+                    "lng": 27.80851912498474,
                     "country": "Unknown"
                 }
             }
@@ -2670,7 +3030,7 @@
                 ],
                 "epss": {
                     "epss": "0.005740000",
-                    "percentile": "0.489940000"
+                    "percentile": "0.490230000"
                 },
                 "location": {
                     "lat": 37.3349,
@@ -2851,11 +3211,11 @@
                 ],
                 "epss": {
                     "epss": "0.010000000",
-                    "percentile": "0.647120000"
+                    "percentile": "0.647470000"
                 },
                 "location": {
-                    "lat": -22.612374305725098,
-                    "lng": -172.61237406730652,
+                    "lat": -2.1914708614349365,
+                    "lng": 27.808529376983643,
                     "country": "Unknown"
                 }
             }
@@ -3032,11 +3392,11 @@
                 ],
                 "epss": {
                     "epss": "0.034620000",
-                    "percentile": "0.897080000"
+                    "percentile": "0.897220000"
                 },
                 "location": {
-                    "lat": -22.612369298934937,
-                    "lng": -172.61236929893494,
+                    "lat": -2.1914656162261963,
+                    "lng": 27.808534622192383,
                     "country": "Unknown"
                 }
             }
@@ -3173,11 +3533,11 @@
                 ],
                 "epss": {
                     "epss": "0.038430000",
-                    "percentile": "0.907220000"
+                    "percentile": "0.907350000"
                 },
                 "location": {
-                    "lat": -22.612364768981934,
-                    "lng": -172.61236453056335,
+                    "lat": -2.1914501190185547,
+                    "lng": 27.808550119400024,
                     "country": "Unknown"
                 }
             }
@@ -3314,11 +3674,11 @@
                 ],
                 "epss": {
                     "epss": "0.013760000",
-                    "percentile": "0.736640000"
+                    "percentile": "0.736910000"
                 },
                 "location": {
-                    "lat": -22.61236047744751,
-                    "lng": -172.61236023902893,
+                    "lat": -2.1914422512054443,
+                    "lng": 27.808558225631714,
                     "country": "Unknown"
                 }
             }
@@ -3474,11 +3834,11 @@
                 ],
                 "epss": {
                     "epss": "0.024510000",
-                    "percentile": "0.853160000"
+                    "percentile": "0.853320000"
                 },
                 "location": {
-                    "lat": -22.612356185913086,
-                    "lng": -172.6123559474945,
+                    "lat": -2.191436529159546,
+                    "lng": 27.808563709259033,
                     "country": "Unknown"
                 }
             }
@@ -3615,11 +3975,11 @@
                 ],
                 "epss": {
                     "epss": "0.031630000",
-                    "percentile": "0.887350000"
+                    "percentile": "0.887480000"
                 },
                 "location": {
-                    "lat": -22.612351655960083,
-                    "lng": -172.61235165596008,
+                    "lat": -2.1914308071136475,
+                    "lng": 27.80856943130493,
                     "country": "Unknown"
                 }
             }
@@ -3756,11 +4116,11 @@
                 ],
                 "epss": {
                     "epss": "0.014880000",
-                    "percentile": "0.755670000"
+                    "percentile": "0.755930000"
                 },
                 "location": {
-                    "lat": -22.612348079681396,
-                    "lng": -172.61234784126282,
+                    "lat": -2.1914262771606445,
+                    "lng": 27.808573961257935,
                     "country": "Unknown"
                 }
             }
@@ -3897,11 +4257,11 @@
                 ],
                 "epss": {
                     "epss": "0.005700000",
-                    "percentile": "0.487310000"
+                    "percentile": "0.487590000"
                 },
                 "location": {
-                    "lat": -22.612343788146973,
-                    "lng": -172.61234378814697,
+                    "lat": -2.1914122104644775,
+                    "lng": 27.8085880279541,
                     "country": "Unknown"
                 }
             }
@@ -4058,11 +4418,11 @@
                 ],
                 "epss": {
                     "epss": "0.017390000",
-                    "percentile": "0.790530000"
+                    "percentile": "0.790760000"
                 },
                 "location": {
-                    "lat": -22.612340211868286,
-                    "lng": -172.6123402118683,
+                    "lat": -2.191408395767212,
+                    "lng": 27.808591604232788,
                     "country": "Unknown"
                 }
             }
@@ -4199,11 +4559,11 @@
                 ],
                 "epss": {
                     "epss": "0.031280000",
-                    "percentile": "0.886070000"
+                    "percentile": "0.886210000"
                 },
                 "location": {
-                    "lat": -22.61233687400818,
-                    "lng": -172.6123366355896,
+                    "lat": -2.191404342651367,
+                    "lng": 27.808595895767212,
                     "country": "Unknown"
                 }
             }
@@ -4519,11 +4879,11 @@
                 ],
                 "epss": {
                     "epss": "0.027840000",
-                    "percentile": "0.872090000"
+                    "percentile": "0.872220000"
                 },
                 "location": {
-                    "lat": -22.612331867218018,
-                    "lng": -172.61233162879944,
+                    "lat": -2.191399097442627,
+                    "lng": 27.808601140975952,
                     "country": "Unknown"
                 }
             }
@@ -4700,12 +5060,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.016870000",
-                    "percentile": "0.783890000"
+                    "epss": "0.113030000",
+                    "percentile": "0.962100000"
                 },
                 "location": {
-                    "lat": -22.612327337265015,
-                    "lng": -172.61232709884644,
+                    "lat": -2.191394805908203,
+                    "lng": 27.808605194091797,
                     "country": "Unknown"
                 }
             }
@@ -4715,7 +5075,7 @@
                 "id": "CVE-2026-133146",
                 "sourceIdentifier": "responsible-disclosure@pingidentity.com",
                 "published": "2026-12-17T16:18:20.400",
-                "lastModified": "2026-12-23T16:19:44.013",
+                "lastModified": "2026-12-24T05:18:57.703",
                 "vulnStatus": "Analyzed",
                 "cveTags": [],
                 "descriptions": [
@@ -4857,7 +5217,7 @@
                         {
                             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
                             "ssvcData": {
-                                "timestamp": "2026-12-23T15:14:58.836201Z",
+                                "timestamp": "2026-12-17T00:00:00+00:00",
                                 "id": "CVE-2026-133146",
                                 "options": [
                                     {
@@ -4989,11 +5349,11 @@
                 ],
                 "epss": {
                     "epss": "0.028740000",
-                    "percentile": "0.876180000"
+                    "percentile": "0.876320000"
                 },
                 "location": {
-                    "lat": -22.61232304573059,
-                    "lng": -172.6123230457306,
+                    "lat": -2.1913907527923584,
+                    "lng": 27.80860924720764,
                     "country": "Unknown"
                 }
             }
@@ -5352,7 +5712,7 @@
                 ],
                 "epss": {
                     "epss": "0.022470000",
-                    "percentile": "0.839140000"
+                    "percentile": "0.839310000"
                 },
                 "location": {
                     "lat": 37.3349,
@@ -35027,7 +35387,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-23T18:24:18.599267",
+    "last_updated": "2026-12-24T18:03:35.983340",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
