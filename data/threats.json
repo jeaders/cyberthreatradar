@@ -2,6 +2,754 @@
     "nvd_cves": [
         {
             "cve": {
+                "id": "CVE-2026-152654",
+                "sourceIdentifier": "PSIRT@sonicwall.com",
+                "published": "2026-12-17T20:18:28.637",
+                "lastModified": "2026-12-28T20:19:13.477",
+                "vulnStatus": "Undergoing Analysis",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "PSIRT@sonicwall.com",
+                        "affectedData": [
+                            {
+                                "vendor": "SonicWall",
+                                "product": "SMA1000",
+                                "defaultStatus": "unknown",
+                                "platforms": [
+                                    "Linux"
+                                ],
+                                "versions": [
+                                    {
+                                        "version": "12.4.3-03670 (platform-hotfix) and older versions",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV31": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-28T19:40:05.398156Z",
+                                "id": "CVE-2026-152654",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-28",
+                "cisaActionDue": "2026-12-31",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "PSIRT@sonicwall.com",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-288"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sonicwall:sma8200v:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "12.4.0",
+                                        "versionEndExcluding": "12.4.3-03670",
+                                        "matchCriteriaId": "B9DA4ED9-434F-4B56-98E8-BEB2A828323B"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:sonicwall:sma7210_firmware:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "12.4.0",
+                                        "versionEndExcluding": "12.4.3-03670",
+                                        "matchCriteriaId": "49B1CEC5-FC15-4917-9C9C-2D3CF2694143"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:sonicwall:sma7210:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "E9B414C5-C376-4216-A267-ABC0930905CE"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "operator": "AND",
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:o:sonicwall:sma6210_firmware:*:*:*:*:*:*:*:*",
+                                        "versionStartIncluding": "12.4.0",
+                                        "versionEndExcluding": "12.4.3-03670",
+                                        "matchCriteriaId": "DA944911-5A6B-4F90-AD15-5194F59BEB8F"
+                                    }
+                                ]
+                            },
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": false,
+                                        "criteria": "cpe:2.3:h:sonicwall:sma6210:-:*:*:*:*:*:*:*",
+                                        "matchCriteriaId": "7B24D300-1154-49A1-A1F3-FB0CC717166A"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+                        "source": "PSIRT@sonicwall.com",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.019910000",
+                    "percentile": "0.818570000"
+                },
+                "location": {
+                    "lat": 9.123926877975464,
+                    "lng": -140.8760690689087,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-139968",
+                "sourceIdentifier": "vultures@jpcert.or.jp",
+                "published": "2026-12-23T06:18:08.570",
+                "lastModified": "2026-12-28T20:19:10.710",
+                "vulnStatus": "Undergoing Analysis",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "vultures@jpcert.or.jp",
+                        "affectedData": [
+                            {
+                                "vendor": "Six Apart Ltd.",
+                                "product": "Movable Type",
+                                "defaultStatus": "affected",
+                                "versions": [
+                                    {
+                                        "version": "9.3.3",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "9.0.13",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "8.8.9",
+                                        "status": "unaffected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Six Apart Ltd.",
+                                "product": "Movable Type Advanced",
+                                "defaultStatus": "affected",
+                                "versions": [
+                                    {
+                                        "version": "9.3.3",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "9.0.13",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "8.8.9",
+                                        "status": "unaffected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Six Apart Ltd.",
+                                "product": "Movable Type Premium",
+                                "defaultStatus": "affected",
+                                "versions": [
+                                    {
+                                        "version": "9.3.3",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "9.0.13",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "2.21",
+                                        "status": "affected"
+                                    }
+                                ]
+                            },
+                            {
+                                "vendor": "Six Apart Ltd.",
+                                "product": "Movable Type Premium Advanced Edition",
+                                "defaultStatus": "affected",
+                                "versions": [
+                                    {
+                                        "version": "9.3.3",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "9.0.13",
+                                        "status": "unaffected"
+                                    },
+                                    {
+                                        "version": "2.21",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "vultures@jpcert.or.jp",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 9.3,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "HIGH",
+                                "vulnIntegrityImpact": "HIGH",
+                                "vulnAvailabilityImpact": "HIGH",
+                                "subConfidentialityImpact": "NONE",
+                                "subIntegrityImpact": "NONE",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV30": [
+                        {
+                            "source": "vultures@jpcert.or.jp",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.0",
+                                "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                                "baseScore": 9.8,
+                                "baseSeverity": "CRITICAL",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "UNCHANGED",
+                                "confidentialityImpact": "HIGH",
+                                "integrityImpact": "HIGH",
+                                "availabilityImpact": "HIGH"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 5.9
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-28T19:40:07.411927Z",
+                                "id": "CVE-2026-139968",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-28",
+                "cisaActionDue": "2026-12-31",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Six Apart Movable Type Code Injection Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "vultures@jpcert.or.jp",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-94"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionEndExcluding": "2.21",
+                                        "matchCriteriaId": "C3FA16B0-1486-4667-BA11-DB03BC5498D1"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionEndExcluding": "2.21",
+                                        "matchCriteriaId": "7F886EE7-4723-420F-9E23-02C25060F4B6"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionEndExcluding": "8.8.9",
+                                        "matchCriteriaId": "3A6B9F03-F666-4745-9C80-E5909DFE4762"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionEndExcluding": "8.8.9",
+                                        "matchCriteriaId": "F9F9A7B8-698A-44DE-8A91-45EA97DA2BDF"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "7199B240-5604-4DDA-AE57-30B4862FEAE9"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.0",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "9697C103-BC3B-4E87-9C18-7914BE433A16"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "7A0B4134-F5E0-4579-8BAC-BE943EE6AC3F"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.0.5",
+                                        "versionEndExcluding": "9.0.13",
+                                        "matchCriteriaId": "5C69FBC1-FB6E-4B50-8238-C6F83519A1BC"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:-:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "CA8D3108-A0F3-4AA3-BF48-BE63C8499605"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "E294AA84-6D25-4FFA-9FC0-39DA8E262BFB"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "A15F8897-EAFF-4806-B648-BE796F1E6238"
+                                    },
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:sixapart:movable_type:*:*:*:*:premium_advanced:*:*:*",
+                                        "versionStartIncluding": "9.3.0",
+                                        "versionEndExcluding": "9.3.3",
+                                        "matchCriteriaId": "9B085F41-DD83-403A-A658-034B484CC347"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://jvn.jp/en/jp/JVN87281170/",
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Third Party Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Mitigation",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+                        "source": "vultures@jpcert.or.jp",
+                        "tags": [
+                            "Release Notes",
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139968",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.022310000",
+                    "percentile": "0.838260000"
+                },
+                "location": {
+                    "lat": 9.123939275741577,
+                    "lng": -140.87605953216553,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
+                "id": "CVE-2026-155261",
+                "sourceIdentifier": "9119a7d8-5eab-497f-8521-727c672e3725",
+                "published": "2026-12-18T17:18:19.860",
+                "lastModified": "2026-12-28T20:19:15.280",
+                "vulnStatus": "Undergoing Analysis",
+                "cveTags": [],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "value": "Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected."
+                    }
+                ],
+                "affected": [
+                    {
+                        "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                        "affectedData": [
+                            {
+                                "vendor": "Rocket Software",
+                                "product": "Rocket Terminal Emulator Web Edition (RTE Web)",
+                                "defaultStatus": "unknown",
+                                "versions": [
+                                    {
+                                        "version": "10.0.0",
+                                        "lessThan": "*",
+                                        "versionType": "custom",
+                                        "status": "affected"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "metrics": {
+                    "cvssMetricV40": [
+                        {
+                            "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "4.0",
+                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+                                "baseScore": 6.9,
+                                "baseSeverity": "MEDIUM",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "attackRequirements": "NONE",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "vulnConfidentialityImpact": "NONE",
+                                "vulnIntegrityImpact": "LOW",
+                                "vulnAvailabilityImpact": "NONE",
+                                "subConfidentialityImpact": "LOW",
+                                "subIntegrityImpact": "LOW",
+                                "subAvailabilityImpact": "NONE",
+                                "exploitMaturity": "NOT_DEFINED",
+                                "confidentialityRequirement": "NOT_DEFINED",
+                                "integrityRequirement": "NOT_DEFINED",
+                                "availabilityRequirement": "NOT_DEFINED",
+                                "modifiedAttackVector": "NOT_DEFINED",
+                                "modifiedAttackComplexity": "NOT_DEFINED",
+                                "modifiedAttackRequirements": "NOT_DEFINED",
+                                "modifiedPrivilegesRequired": "NOT_DEFINED",
+                                "modifiedUserInteraction": "NOT_DEFINED",
+                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
+                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+                                "Safety": "NOT_DEFINED",
+                                "Automatable": "NOT_DEFINED",
+                                "Recovery": "NOT_DEFINED",
+                                "valueDensity": "NOT_DEFINED",
+                                "vulnerabilityResponseEffort": "NOT_DEFINED",
+                                "providerUrgency": "NOT_DEFINED"
+                            }
+                        }
+                    ],
+                    "cvssMetricV31": [
+                        {
+                            "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                            "type": "Secondary",
+                            "cvssData": {
+                                "version": "3.1",
+                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+                                "baseScore": 7.2,
+                                "baseSeverity": "HIGH",
+                                "attackVector": "NETWORK",
+                                "attackComplexity": "LOW",
+                                "privilegesRequired": "NONE",
+                                "userInteraction": "NONE",
+                                "scope": "CHANGED",
+                                "confidentialityImpact": "LOW",
+                                "integrityImpact": "LOW",
+                                "availabilityImpact": "NONE"
+                            },
+                            "exploitabilityScore": 3.9,
+                            "impactScore": 2.7
+                        }
+                    ],
+                    "ssvcV203": [
+                        {
+                            "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                            "ssvcData": {
+                                "timestamp": "2026-12-17T21:51:18.592451Z",
+                                "id": "CVE-2026-155261",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "partial"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        },
+                        {
+                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                            "ssvcData": {
+                                "timestamp": "2026-12-28T19:40:09.234482Z",
+                                "id": "CVE-2026-155261",
+                                "options": [
+                                    {
+                                        "exploitation": "active"
+                                    },
+                                    {
+                                        "automatable": "yes"
+                                    },
+                                    {
+                                        "technicalImpact": "partial"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3"
+                            }
+                        }
+                    ]
+                },
+                "cisaExploitAdd": "2026-12-28",
+                "cisaActionDue": "2026-12-31",
+                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+                "cisaVulnerabilityName": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+                "weaknesses": [
+                    {
+                        "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                        "type": "Secondary",
+                        "description": [
+                            {
+                                "lang": "en",
+                                "value": "CWE-306"
+                            },
+                            {
+                                "lang": "en",
+                                "value": "CWE-441"
+                            }
+                        ]
+                    }
+                ],
+                "configurations": [
+                    {
+                        "nodes": [
+                            {
+                                "operator": "OR",
+                                "negate": false,
+                                "cpeMatch": [
+                                    {
+                                        "vulnerable": true,
+                                        "criteria": "cpe:2.3:a:rocketsoftware:rocket_terminal_emulator:*:*:*:*:web:*:*:*",
+                                        "versionStartIncluding": "10.1.0",
+                                        "versionEndExcluding": "10.3.1.5",
+                                        "matchCriteriaId": "76ADDD64-3346-4210-AFAD-951D3C86D5E9"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+                        "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                        "tags": [
+                            "Vendor Advisory"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+                        "source": "9119a7d8-5eab-497f-8521-727c672e3725",
+                        "tags": [
+                            "Third Party Advisory",
+                            "VDB Entry"
+                        ]
+                    },
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261",
+                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+                    }
+                ],
+                "epss": {
+                    "epss": "0.005840000",
+                    "percentile": "0.492520000"
+                },
+                "location": {
+                    "lat": 9.123946905136108,
+                    "lng": -140.87605261802673,
+                    "country": "Unknown"
+                }
+            }
+        },
+        {
+            "cve": {
                 "id": "CVE-2026-156442",
                 "sourceIdentifier": "cve@mitre.org",
                 "published": "2026-12-21T15:38:27.427",
@@ -162,12 +910,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.011430000",
-                    "percentile": "0.684920000"
+                    "epss": "0.021740000",
+                    "percentile": "0.833970000"
                 },
                 "location": {
-                    "lat": 2.8633792400360107,
-                    "lng": -87.13661623001099,
+                    "lat": 9.123952150344849,
+                    "lng": -140.87604761123657,
                     "country": "Unknown"
                 }
             }
@@ -314,12 +1062,12 @@
                     }
                 ],
                 "epss": {
-                    "epss": "0.016240000",
-                    "percentile": "0.775820000"
+                    "epss": "0.030330000",
+                    "percentile": "0.882750000"
                 },
                 "location": {
-                    "lat": 2.8633925914764404,
-                    "lng": -87.13660669326782,
+                    "lat": 9.12395715713501,
+                    "lng": -140.8760426044464,
                     "country": "Unknown"
                 }
             }
@@ -733,8 +1481,8 @@
                     "percentile": "0.996750000"
                 },
                 "location": {
-                    "lat": 2.8633978366851807,
-                    "lng": -87.13660192489624,
+                    "lat": 9.123962163925171,
+                    "lng": -140.87603759765625,
                     "country": "Unknown"
                 }
             }
@@ -1068,11 +1816,11 @@
                 ],
                 "epss": {
                     "epss": "0.012980000",
-                    "percentile": "0.720870000"
+                    "percentile": "0.721030000"
                 },
                 "location": {
-                    "lat": 2.8634026050567627,
-                    "lng": -87.13659739494324,
+                    "lat": 9.123966932296753,
+                    "lng": -140.87603282928467,
                     "country": "Unknown"
                 }
             }
@@ -2883,11 +3631,11 @@
                 ],
                 "epss": {
                     "epss": "0.033270000",
-                    "percentile": "0.893070000"
+                    "percentile": "0.893140000"
                 },
                 "location": {
-                    "lat": 2.8634068965911865,
-                    "lng": -87.13659286499023,
+                    "lat": 9.123970985412598,
+                    "lng": -140.87602877616882,
                     "country": "Unknown"
                 }
             }
@@ -3030,7 +3778,7 @@
                 ],
                 "epss": {
                     "epss": "0.018350000",
-                    "percentile": "0.802030000"
+                    "percentile": "0.802180000"
                 },
                 "location": {
                     "lat": 37.3349,
@@ -3211,11 +3959,11 @@
                 ],
                 "epss": {
                     "epss": "0.009160000",
-                    "percentile": "0.620370000"
+                    "percentile": "0.620590000"
                 },
                 "location": {
-                    "lat": 2.863415002822876,
-                    "lng": -87.13658475875854,
+                    "lat": 9.123981714248657,
+                    "lng": -140.87601780891418,
                     "country": "Unknown"
                 }
             }
@@ -3392,11 +4140,11 @@
                 ],
                 "epss": {
                     "epss": "0.031710000",
-                    "percentile": "0.887710000"
+                    "percentile": "0.887790000"
                 },
                 "location": {
-                    "lat": 2.8634190559387207,
-                    "lng": -87.13658094406128,
+                    "lat": 9.123986721038818,
+                    "lng": -140.87601327896118,
                     "country": "Unknown"
                 }
             }
@@ -3533,11 +4281,11 @@
                 ],
                 "epss": {
                     "epss": "0.038430000",
-                    "percentile": "0.907240000"
+                    "percentile": "0.907310000"
                 },
                 "location": {
-                    "lat": 2.8634228706359863,
-                    "lng": -87.13657665252686,
+                    "lat": 9.123990774154663,
+                    "lng": -140.87600922584534,
                     "country": "Unknown"
                 }
             }
@@ -3674,11 +4422,11 @@
                 ],
                 "epss": {
                     "epss": "0.013760000",
-                    "percentile": "0.736720000"
+                    "percentile": "0.736870000"
                 },
                 "location": {
-                    "lat": 2.86342716217041,
-                    "lng": -87.13657236099243,
+                    "lat": 9.123994588851929,
+                    "lng": -140.8760051727295,
                     "country": "Unknown"
                 }
             }
@@ -3834,11 +4582,11 @@
                 ],
                 "epss": {
                     "epss": "0.024510000",
-                    "percentile": "0.853300000"
+                    "percentile": "0.853410000"
                 },
                 "location": {
-                    "lat": 2.863430976867676,
-                    "lng": -87.13656878471375,
+                    "lat": 9.123998641967773,
+                    "lng": -140.87600135803223,
                     "country": "Unknown"
                 }
             }
@@ -3975,11 +4723,11 @@
                 ],
                 "epss": {
                     "epss": "0.055600000",
-                    "percentile": "0.932760000"
+                    "percentile": "0.932820000"
                 },
                 "location": {
-                    "lat": 2.8634347915649414,
-                    "lng": -87.13656520843506,
+                    "lat": 9.124003410339355,
+                    "lng": -140.87599658966064,
                     "country": "Unknown"
                 }
             }
@@ -4116,11 +4864,11 @@
                 ],
                 "epss": {
                     "epss": "0.016340000",
-                    "percentile": "0.777440000"
+                    "percentile": "0.777580000"
                 },
                 "location": {
-                    "lat": 2.863438367843628,
-                    "lng": -87.1365613937378,
+                    "lat": 9.124007225036621,
+                    "lng": -140.8759925365448,
                     "country": "Unknown"
                 }
             }
@@ -4257,11 +5005,11 @@
                 ],
                 "epss": {
                     "epss": "0.005700000",
-                    "percentile": "0.484270000"
+                    "percentile": "0.484450000"
                 },
                 "location": {
-                    "lat": 2.8634419441223145,
-                    "lng": -87.13655805587769,
+                    "lat": 9.124011278152466,
+                    "lng": -140.87598872184753,
                     "country": "Unknown"
                 }
             }
@@ -4418,11 +5166,11 @@
                 ],
                 "epss": {
                     "epss": "0.017390000",
-                    "percentile": "0.790760000"
+                    "percentile": "0.790880000"
                 },
                 "location": {
-                    "lat": 2.863445281982422,
-                    "lng": -87.136554479599,
+                    "lat": 9.124014616012573,
+                    "lng": -140.87598514556885,
                     "country": "Unknown"
                 }
             }
@@ -4559,11 +5307,11 @@
                 ],
                 "epss": {
                     "epss": "0.031280000",
-                    "percentile": "0.886130000"
+                    "percentile": "0.886210000"
                 },
                 "location": {
-                    "lat": 2.8634486198425293,
-                    "lng": -87.13655138015747,
+                    "lat": 9.12401819229126,
+                    "lng": -140.87598180770874,
                     "country": "Unknown"
                 }
             }
@@ -4879,850 +5627,66 @@
                 ],
                 "epss": {
                     "epss": "0.072560000",
-                    "percentile": "0.946570000"
+                    "percentile": "0.946620000"
                 },
                 "location": {
-                    "lat": 2.8634531497955322,
-                    "lng": -87.13654685020447,
+                    "lat": 9.124022245407104,
+                    "lng": -140.8759777545929,
                     "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-154269",
-                "sourceIdentifier": "mlhess@drupal.org",
-                "published": "2026-12-17T21:18:06.430",
-                "lastModified": "2026-12-18T14:47:27.793",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Incorrect Authorization vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.24, from 11.0.0 to 11.4.15, from 11.5.0 to 11.5.1, from 12.0.0 to 12.0.1."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "mlhess@drupal.org",
-                        "affectedData": [
-                            {
-                                "vendor": "Drupal",
-                                "product": "Drupal core",
-                                "collectionURL": "https://www.drupal.org/project/drupal",
-                                "repo": "https://git.drupalcode.org/project/drupal",
-                                "versions": [
-                                    {
-                                        "version": "0.0.0",
-                                        "lessThan": "10.6.24",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "11.0.0",
-                                        "lessThan": "11.4.15",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "11.5.0",
-                                        "lessThan": "11.5.1",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "12.0.0",
-                                        "lessThan": "12.0.1",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-                                "baseScore": 5.3,
-                                "baseSeverity": "MEDIUM",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "LOW",
-                                "integrityImpact": "NONE",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 1.4
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-17T00:00:00+00:00",
-                                "id": "CVE-2026-154269",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-17",
-                "cisaActionDue": "2026-12-20",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Drupal Core Missing Authorization Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "mlhess@drupal.org",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-863"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "10.6.24",
-                                        "matchCriteriaId": "DF9FD7BC-5706-4B6D-BFF9-52E2DEA41C85"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "11.0.0",
-                                        "versionEndExcluding": "11.4.15",
-                                        "matchCriteriaId": "4BC2BAA2-0731-4114-B0FC-AE2EDA30F56E"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "11.5.0",
-                                        "versionEndExcluding": "11.5.1",
-                                        "matchCriteriaId": "EE46677F-49B0-48A0-AC0E-12FF708C1A1B"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*",
-                                        "versionStartExcluding": "12.0.0",
-                                        "versionEndExcluding": "12.0.1",
-                                        "matchCriteriaId": "9298639C-23F5-4963-86C0-ED39C78C0A82"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://www.drupal.org/sa-core-2026-020",
-                        "source": "mlhess@drupal.org",
-                        "tags": [
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.239550000",
-                    "percentile": "0.979530000"
-                },
-                "location": {
-                    "lat": 2.863456964492798,
-                    "lng": -87.1365430355072,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2026-133146",
-                "sourceIdentifier": "responsible-disclosure@pingidentity.com",
-                "published": "2026-12-17T16:18:20.400",
-                "lastModified": "2026-12-24T05:18:57.703",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "An improper validation vulnerability exists within default, unhardened self-hosted platform deployments of PingAM (including deployments where PingIDM is configured for user management, as well as ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm. Under these conditions, an attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "responsible-disclosure@pingidentity.com",
-                        "affectedData": [
-                            {
-                                "vendor": "Ping Identity",
-                                "product": "PingAM",
-                                "defaultStatus": "unaffected",
-                                "versions": [
-                                    {
-                                        "version": "8.1.0",
-                                        "lessThanOrEqual": "8.1.1",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "8.0.0",
-                                        "lessThanOrEqual": "8.0.2",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.5.0",
-                                        "lessThanOrEqual": "7.5.3",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.4.0",
-                                        "lessThanOrEqual": "7.4.2",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.3.0",
-                                        "lessThanOrEqual": "7.3.3",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.2.0",
-                                        "lessThanOrEqual": "7.2.2",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.1.0",
-                                        "lessThanOrEqual": "7.1.4",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    },
-                                    {
-                                        "version": "7.0.0",
-                                        "lessThanOrEqual": "7.0.2",
-                                        "versionType": "semver",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV40": [
-                        {
-                            "source": "responsible-disclosure@pingidentity.com",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "4.0",
-                                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-                                "baseScore": 9.5,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "attackRequirements": "PRESENT",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "vulnConfidentialityImpact": "HIGH",
-                                "vulnIntegrityImpact": "HIGH",
-                                "vulnAvailabilityImpact": "HIGH",
-                                "subConfidentialityImpact": "HIGH",
-                                "subIntegrityImpact": "HIGH",
-                                "subAvailabilityImpact": "LOW",
-                                "exploitMaturity": "ATTACKED",
-                                "confidentialityRequirement": "NOT_DEFINED",
-                                "integrityRequirement": "NOT_DEFINED",
-                                "availabilityRequirement": "NOT_DEFINED",
-                                "modifiedAttackVector": "NOT_DEFINED",
-                                "modifiedAttackComplexity": "NOT_DEFINED",
-                                "modifiedAttackRequirements": "NOT_DEFINED",
-                                "modifiedPrivilegesRequired": "NOT_DEFINED",
-                                "modifiedUserInteraction": "NOT_DEFINED",
-                                "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedVulnIntegrityImpact": "NOT_DEFINED",
-                                "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
-                                "modifiedSubConfidentialityImpact": "NOT_DEFINED",
-                                "modifiedSubIntegrityImpact": "NOT_DEFINED",
-                                "modifiedSubAvailabilityImpact": "NOT_DEFINED",
-                                "Safety": "NOT_DEFINED",
-                                "Automatable": "NOT_DEFINED",
-                                "Recovery": "NOT_DEFINED",
-                                "valueDensity": "NOT_DEFINED",
-                                "vulnerabilityResponseEffort": "NOT_DEFINED",
-                                "providerUrgency": "NOT_DEFINED"
-                            }
-                        }
-                    ],
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-                                "baseScore": 9.8,
-                                "baseSeverity": "CRITICAL",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "HIGH",
-                                "availabilityImpact": "HIGH"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 5.9
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-17T00:00:00+00:00",
-                                "id": "CVE-2026-133146",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "total"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-17",
-                "cisaActionDue": "2026-12-20",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "responsible-disclosure@pingidentity.com",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-184"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.0.0",
-                                        "versionEndIncluding": "7.0.2",
-                                        "matchCriteriaId": "EFD30B53-7C40-440A-9AA9-341D5EEDE878"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.1.0",
-                                        "versionEndIncluding": "7.1.4",
-                                        "matchCriteriaId": "B6B8B7AE-88B9-4140-96A5-F9E6179A46BD"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.2.0",
-                                        "versionEndIncluding": "7.2.2",
-                                        "matchCriteriaId": "20BD0306-6FD1-42D4-927D-2C05C099AD9F"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.3.0",
-                                        "versionEndIncluding": "7.3.3",
-                                        "matchCriteriaId": "D2DF9E06-9C23-4F57-B012-9CE100D5A985"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.4.0",
-                                        "versionEndIncluding": "7.4.2",
-                                        "matchCriteriaId": "5E7B452E-6658-41C8-8617-7F94E14F743D"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "7.5.0",
-                                        "versionEndIncluding": "7.5.3",
-                                        "matchCriteriaId": "9B0E23A8-187E-46E0-B268-D419F0F62DD1"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "8.0.0",
-                                        "versionEndIncluding": "8.0.2",
-                                        "matchCriteriaId": "B1F3D896-0E55-463E-87B5-52A7103BF47E"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:8.1.0:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "1DD25CBF-0C08-4524-B433-1E85E7ECCAEA"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:a:pingidentity:pingam:8.1.1:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "38FB6FB5-72E1-423A-8387-E663D87E2208"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://product-downloads.pingidentity.com/browse/am/all/productId:am",
-                        "source": "responsible-disclosure@pingidentity.com",
-                        "tags": [
-                            "Permissions Required"
-                        ]
-                    },
-                    {
-                        "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments",
-                        "source": "responsible-disclosure@pingidentity.com",
-                        "tags": [
-                            "Permissions Required"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory",
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.028740000",
-                    "percentile": "0.876250000"
-                },
-                "location": {
-                    "lat": 2.8634605407714844,
-                    "lng": -87.13653945922852,
-                    "country": "Unknown"
-                }
-            }
-        },
-        {
-            "cve": {
-                "id": "CVE-2022-32793",
-                "sourceIdentifier": "product-security@apple.com",
-                "published": "2022-08-24T20:15:08.627",
-                "lastModified": "2026-12-21T17:18:03.847",
-                "vulnStatus": "Analyzed",
-                "cveTags": [],
-                "descriptions": [
-                    {
-                        "lang": "en",
-                        "value": "Multiple out-of-bounds write issues were addressed with improved bounds checking. This issue is fixed in macOS Monterey 12.5, watchOS 8.7, tvOS 15.6, iOS 15.6 and iPadOS 15.6. An app may be able to disclose kernel memory."
-                    },
-                    {
-                        "lang": "es",
-                        "value": "Se han abordado varios problemas de escritura fuera de l\u00edmites con una comprobaci\u00f3n de l\u00edmites mejorada. Este problema es corregido en macOS Monterey versi\u00f3n 12.5, watchOS versi\u00f3n 8.7, tvOS versi\u00f3n 15.6, iOS versi\u00f3n 15.6 y iPadOS versi\u00f3n 15.6. Una aplicaci\u00f3n puede divulgar la memoria del kernel."
-                    }
-                ],
-                "affected": [
-                    {
-                        "source": "product-security@apple.com",
-                        "affectedData": [
-                            {
-                                "vendor": "Apple",
-                                "product": "macOS",
-                                "versions": [
-                                    {
-                                        "version": "unspecified",
-                                        "lessThan": "12.5",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Apple",
-                                "product": "tvOS",
-                                "versions": [
-                                    {
-                                        "version": "unspecified",
-                                        "lessThan": "15.6",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Apple",
-                                "product": "watchOS",
-                                "versions": [
-                                    {
-                                        "version": "unspecified",
-                                        "lessThan": "8.7",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            },
-                            {
-                                "vendor": "Apple",
-                                "product": "watchOS",
-                                "versions": [
-                                    {
-                                        "version": "unspecified",
-                                        "lessThan": "15.6",
-                                        "versionType": "custom",
-                                        "status": "affected"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "metrics": {
-                    "cvssMetricV31": [
-                        {
-                            "source": "nvd@nist.gov",
-                            "type": "Primary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-                                "baseScore": 7.5,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "NONE",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 3.6
-                        },
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "type": "Secondary",
-                            "cvssData": {
-                                "version": "3.1",
-                                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-                                "baseScore": 7.5,
-                                "baseSeverity": "HIGH",
-                                "attackVector": "NETWORK",
-                                "attackComplexity": "LOW",
-                                "privilegesRequired": "NONE",
-                                "userInteraction": "NONE",
-                                "scope": "UNCHANGED",
-                                "confidentialityImpact": "HIGH",
-                                "integrityImpact": "NONE",
-                                "availabilityImpact": "NONE"
-                            },
-                            "exploitabilityScore": 3.9,
-                            "impactScore": 3.6
-                        }
-                    ],
-                    "ssvcV203": [
-                        {
-                            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                            "ssvcData": {
-                                "timestamp": "2026-12-17T04:55:51.447952Z",
-                                "id": "CVE-2022-32793",
-                                "options": [
-                                    {
-                                        "exploitation": "active"
-                                    },
-                                    {
-                                        "automatable": "yes"
-                                    },
-                                    {
-                                        "technicalImpact": "partial"
-                                    }
-                                ],
-                                "role": "CISA Coordinator",
-                                "version": "2.0.3"
-                            }
-                        }
-                    ]
-                },
-                "cisaExploitAdd": "2026-12-16",
-                "cisaActionDue": "2026-12-19",
-                "cisaRequiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-                "cisaVulnerabilityName": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-                "weaknesses": [
-                    {
-                        "source": "nvd@nist.gov",
-                        "type": "Primary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-787"
-                            }
-                        ]
-                    },
-                    {
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "type": "Secondary",
-                        "description": [
-                            {
-                                "lang": "en",
-                                "value": "CWE-787"
-                            }
-                        ]
-                    }
-                ],
-                "configurations": [
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:apple:ipados:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "15.6",
-                                        "matchCriteriaId": "F5E4F87A-8003-43EB-99F7-35C82AEA4DC0"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "15.6",
-                                        "matchCriteriaId": "B6FA9FE3-1891-405C-B191-04CAB84ADD46"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
-                                        "versionStartIncluding": "12.0",
-                                        "versionEndExcluding": "12.5",
-                                        "matchCriteriaId": "BFABC0C7-944C-4B46-A985-8B4F8BF93F54"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:apple:tvos:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "15.6",
-                                        "matchCriteriaId": "83FC1965-2381-49FF-9521-355D29B28B71"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:apple:watchos:*:*:*:*:*:*:*:*",
-                                        "versionEndExcluding": "8.7",
-                                        "matchCriteriaId": "8EB2AF3C-B2A0-41AD-9C3E-14B220620FF0"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "nodes": [
-                            {
-                                "operator": "OR",
-                                "negate": false,
-                                "cpeMatch": [
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
-                                    },
-                                    {
-                                        "vulnerable": true,
-                                        "criteria": "cpe:2.3:o:fedoraproject:fedora:36:*:*:*:*:*:*:*",
-                                        "matchCriteriaId": "5C675112-476C-4D7C-BCB9-A2FB2D0BC9FD"
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                ],
-                "references": [
-                    {
-                        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7SETAAXEPGNBMYKTUDFEZHS5LGSQ64QL/",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Mailing List"
-                        ]
-                    },
-                    {
-                        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YKJGV2EXVMYQW3OAJNI4WUTKKVMD2YYK/",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Mailing List"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213340",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213342",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213345",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213346",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/kb/HT213446",
-                        "source": "product-security@apple.com",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7SETAAXEPGNBMYKTUDFEZHS5LGSQ64QL/",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Mailing List"
-                        ]
-                    },
-                    {
-                        "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YKJGV2EXVMYQW3OAJNI4WUTKKVMD2YYK/",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Mailing List"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213340",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213342",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213345",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/en-us/HT213346",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://support.apple.com/kb/HT213446",
-                        "source": "af854a3a-2127-422b-91ae-364da2661108",
-                        "tags": [
-                            "Release Notes",
-                            "Vendor Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "Third Party Advisory"
-                        ]
-                    },
-                    {
-                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793",
-                        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-                        "tags": [
-                            "US Government Resource"
-                        ]
-                    }
-                ],
-                "epss": {
-                    "epss": "0.022470000",
-                    "percentile": "0.839270000"
-                },
-                "location": {
-                    "lat": 37.3349,
-                    "lng": -122.009,
-                    "country": "USA"
                 }
             }
         }
     ],
     "cisa_kev": [
+        {
+            "cveID": "CVE-2026-152654",
+            "vendorProject": "SonicWall",
+            "product": "SMA1000 Appliances",
+            "vulnerabilityName": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+            "cwes": [
+                "CWE-288"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-139968",
+            "vendorProject": "Six Apart",
+            "product": "Movable Type",
+            "vulnerabilityName": "Six Apart Movable Type Code Injection Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "Yes",
+            "notes": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html ; https://movabletype.org/news/2026/12/mt-933-released.html ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+            "cwes": [
+                "CWE-94"
+            ]
+        },
+        {
+            "cveID": "CVE-2026-155261",
+            "vendorProject": "Rocket Software",
+            "product": "Rocket Terminal Emulator",
+            "vulnerabilityName": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+            "dateAdded": "2026-12-28",
+            "shortDescription": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+            "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "dueDate": "2026-12-31",
+            "knownRansomwareCampaignUse": "Unknown",
+            "forensicTriage": "No",
+            "notes": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+            "cwes": [
+                "CWE-306",
+                "CWE-441"
+            ]
+        },
         {
             "cveID": "CVE-2026-156442",
             "vendorProject": "Quantum",
@@ -35387,7 +35351,7 @@
             ]
         }
     ],
-    "last_updated": "2026-12-27T17:37:46.011798",
+    "last_updated": "2026-12-28T21:48:46.349104",
     "api_status": {
         "nvd": "online",
         "cisa": "online",
